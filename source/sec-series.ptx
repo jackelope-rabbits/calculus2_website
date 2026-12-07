@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-series">
+  <title>Infinite Series</title>
+
+  <!-- Web version only: link to the random-problem page with this topic selected. -->
+  <introduction component="web">
+    <p><url href="external/practice/index.html?topic=sec-series" visual="external/practice/index.html?topic=sec-series">Practice with a random problem from this topic</url>.</p>
+  </introduction>
+
+  <!-- Source: Exam 3, #2 -->
+  <exercise xml:id="ser-divergence-test">
+    <introduction>
+      <p>Consider the series <md>\sum_{n=1}^{\infty} \frac{3n + 2}{1 + 2n}</md>.</p>
+    </introduction>
+    <task>
+      <statement><p>Does the series converge?</p></statement>
+      <solution>
+        <p><alert>No.</alert> The terms do not approach zero:</p>
+        <md><mrow>\lim_{n \to \infty} \frac{3n + 2}{1 + 2n} = \frac{3}{2} \ne 0</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>What test did you use?</p></statement>
+      <solution>
+        <p>The Test for Divergence (<m>n</m>th-Term Test): if <m>\lim a_n \ne 0</m>, the series diverges.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #3 -->
+  <exercise xml:id="ser-root-test">
+    <introduction>
+      <p>Consider the series <md>\sum_{n=1}^{\infty} \left( \frac{3n + 2}{1 + 2n} \right)^n</md>.</p>
+    </introduction>
+    <task>
+      <statement><p>Does the series converge?</p></statement>
+      <solution>
+        <p><alert>No.</alert> Apply the Root Test:</p>
+        <md><mrow>\lim_{n \to \infty} \sqrt[n]{\left( \frac{3n + 2}{1 + 2n} \right)^n} = \lim_{n \to \infty} \frac{3n + 2}{1 + 2n} = \frac{3}{2} \gt 1</mrow></md>
+        <p>So the series diverges.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>What test did you use?</p></statement>
+      <solution>
+        <p>The Root Test. (The Test for Divergence also works, since the terms <m>\left(\frac{3n+2}{1+2n}\right)^n</m> grow without bound.)</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #4 -->
+  <exercise xml:id="ser-direct-comparison-choice">
+    <task>
+      <statement>
+        <p>
+          Which series could be used with the Direct Comparison Test for <m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{n + 3^n}</m>?
+          <ol marker="(a)">
+            <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{n}</m></li>
+            <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{3^n}</m></li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p><alert>(b)</alert> <m>\displaystyle\sum \frac{1}{3^n}</m>. The terms <m>\frac{1}{n + 3^n}</m> are smaller than both <m>\frac{1}{n}</m> and <m>\frac{1}{3^n}</m>. Being smaller than a divergent series proves nothing, so the useful comparison is with the convergent geometric series.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Show the comparison and determine whether <m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{n + 3^n}</m> converges or diverges.
+          Make sure to show how the test applies.
+        </p>
+      </statement>
+      <solution>
+        <p>For all <m>n \ge 1</m>, <m>n + 3^n \gt 3^n</m>, so</p>
+        <md><mrow>0 \lt \frac{1}{n + 3^n} \lt \frac{1}{3^n} = \left( \frac{1}{3} \right)^n</mrow></md>
+        <p>The series <m>\sum \left(\frac{1}{3}\right)^n</m> is geometric with <m>|r| = \frac{1}{3} \lt 1</m>, so it converges. By the Direct Comparison Test, <m>\displaystyle\sum_{n=1}^\infty \frac{1}{n + 3^n}</m> <alert>converges</alert>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #5 -->
+  <exercise xml:id="ser-ratio-inconclusive">
+    <task>
+      <statement>
+        <p>
+          For which series would the Ratio Test be inconclusive?
+          <ol marker="(a)">
+            <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{(n + 2)!}</m></li>
+            <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{3^{n+1}}{n!\,2^n}</m></li>
+            <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{3n^2 + 4n}{n^3 + n^2}</m></li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p><alert>(c).</alert> Compute <m>L = \lim \left| \frac{a_{n+1}}{a_n} \right|</m> for each:</p>
+        <p><ul>
+          <li>(a) <m>\dfrac{(n + 2)!}{(n + 3)!} = \dfrac{1}{n + 3} \to 0</m></li>
+          <li>(b) <m>\dfrac{3^{n+2}}{(n + 1)!\,2^{n+1}}\cdot\dfrac{n!\,2^n}{3^{n+1}} = \dfrac{3}{2(n + 1)} \to 0</m></li>
+          <li>(c) <m>\dfrac{3(n+1)^2 + 4(n+1)}{(n+1)^3 + (n+1)^2}\cdot\dfrac{n^3 + n^2}{3n^2 + 4n} \to 1</m></li>
+        </ul></p>
+        <p>The Ratio Test is inconclusive when <m>L = 1</m>, which happens for (c). This is typical for rational functions of <m>n</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>What test could be used for the series you chose above?</p></statement>
+      <solution>
+        <p>The Limit Comparison Test with <m>b_n = \frac{1}{n}</m> (the terms behave like <m>\frac{3n^2}{n^3} = \frac{3}{n}</m>):</p>
+        <md><mrow>\lim_{n \to \infty} \frac{a_n}{b_n} = \lim_{n \to \infty} \frac{3n^3 + 4n^2}{n^3 + n^2} = 3</mrow></md>
+        <p>Since <m>0 \lt 3 \lt \infty</m> and the harmonic series <m>\sum \frac{1}{n}</m> diverges, series (c) diverges.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #6 -->
+  <exercise xml:id="ser-reindex">
+    <statement>
+      <p>
+        Which two series are the same?
+        <ol marker="(a)">
+          <li><m>\displaystyle\sum_{n=2}^{\infty} \frac{(-1)^n}{(n - 1)\,2^{n-1}}</m></li>
+          <li><m>\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n\,2^n}</m></li>
+          <li><m>\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^{n+1}}{(n + 1)\,2^n}</m></li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p><alert>(a) and (b).</alert> In (a), substitute <m>k = n - 1</m>. Then <m>n = 2</m> becomes <m>k = 1</m> and <m>(-1)^n = (-1)^{k+1}</m>:</p>
+      <md><mrow>\sum_{n=2}^{\infty} \frac{(-1)^n}{(n - 1)\,2^{n-1}} = \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k\,2^k}</mrow></md>
+      <p>which is series (b). Both start <m>\frac{1}{2} - \frac{1}{8} + \frac{1}{24} - \cdots</m>. Series (c) starts <m>-1 + \frac{1}{4} - \cdots</m>, so it is different.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #7 -->
+  <exercise xml:id="ser-ln-n-over-n">
+    <introduction>
+      <p>
+        The Integral Test can be used to determine whether the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{\ln n}{n}</m> converges or diverges.
+        However, a simpler test is the Direct Comparison Test.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>Give a helpful comparison for <m>\dfrac{\ln n}{n}</m> that can be used with the Direct Comparison Test.</p>
+      </statement>
+      <solution>
+        <p>For <m>n \ge 3</m>, <m>\ln n \ge 1</m> (since <m>3 \gt e</m>), so</p>
+        <md><mrow>\frac{\ln n}{n} \ge \frac{1}{n}</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Is your comparison series convergent or divergent?</p></statement>
+      <solution>
+        <p><alert>Divergent.</alert> <m>\sum \frac{1}{n}</m> is the harmonic series (a <m>p</m>-series with <m>p = 1</m>).</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Does the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{\ln n}{n}</m> converge or diverge?</p></statement>
+      <solution>
+        <p><alert>Diverges.</alert> Its terms are larger than those of a divergent series (from <m>n = 3</m> on, and the first two terms do not affect convergence), so by the Direct Comparison Test, <m>\sum \frac{\ln n}{n}</m> diverges.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #8a -->
+  <exercise xml:id="ser-geometric-1">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        If the series converges, find the sum and simplify.
+        <md>\sum_{n=1}^{\infty} \frac{3}{(-5)^{n-1}}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Rewrite the terms: <m>\dfrac{3}{(-5)^{n-1}} = 3\left( -\dfrac{1}{5} \right)^{n-1}</m>. This is a geometric series with first term <m>a = 3</m> and ratio <m>r = -\frac{1}{5}</m>. Since <m>|r| = \frac{1}{5} \lt 1</m>, it <alert>converges</alert>:</p>
+      <md><mrow>\sum_{n=1}^{\infty} 3\left( -\frac{1}{5} \right)^{n-1} = \frac{a}{1 - r} = \frac{3}{1 + \frac{1}{5}} = \frac{3}{6/5} = \frac{5}{2}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #8b -->
+  <exercise xml:id="ser-geometric-2">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        If the series converges, find the sum and simplify.
+        <md>\sum_{n=1}^{\infty} \frac{3^n + 4^n}{\pi^n}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Split the terms into two geometric series:</p>
+      <md><mrow>\frac{3^n + 4^n}{\pi^n} = \left( \frac{3}{\pi} \right)^n + \left( \frac{4}{\pi} \right)^n</mrow></md>
+      <p>The first has <m>r = \frac{3}{\pi} \approx 0.95 \lt 1</m> and converges. The second has <m>r = \frac{4}{\pi} \approx 1.27 \gt 1</m> and diverges. A convergent series plus a divergent series diverges, so the series <alert>diverges</alert>.</p>
+      <p>(Equivalently, by the Test for Divergence: <m>\left(\frac{4}{\pi}\right)^n \to \infty</m>, so the terms do not approach <m>0</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #9 -->
+  <exercise xml:id="ser-telescoping">
+    <introduction>
+      <p>
+        Determine whether the series is convergent or divergent.
+        <md>\sum_{n=1}^{\infty} \left( \frac{1}{\sqrt{n}} - \frac{1}{\sqrt{n + 2}} \right)</md>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Write the <m>n</m>th partial sum, <m>s_n</m>, and simplify.</p></statement>
+      <solution>
+        <p>Write out the terms. Each <m>-\frac{1}{\sqrt{k+2}}</m> cancels with a positive term two places later:</p>
+        <md>
+          <mrow>s_n &amp;= \left( 1 - \tfrac{1}{\sqrt{3}} \right) + \left( \tfrac{1}{\sqrt{2}} - \tfrac{1}{\sqrt{4}} \right) + \left( \tfrac{1}{\sqrt{3}} - \tfrac{1}{\sqrt{5}} \right) + \cdots + \left( \tfrac{1}{\sqrt{n}} - \tfrac{1}{\sqrt{n + 2}} \right)</mrow>
+          <mrow>&amp;= 1 + \frac{1}{\sqrt{2}} - \frac{1}{\sqrt{n + 1}} - \frac{1}{\sqrt{n + 2}}</mrow>
+        </md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\displaystyle\lim_{n \to \infty} s_n</m>.</p></statement>
+      <solution>
+        <md><mrow>\lim_{n \to \infty} s_n = 1 + \frac{1}{\sqrt{2}} - 0 - 0 = 1 + \frac{\sqrt{2}}{2}</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Does the series converge or diverge?</p></statement>
+      <solution>
+        <p><alert>Converges.</alert> The sequence of partial sums has a finite limit, so the series converges, and its sum is <m>1 + \frac{\sqrt{2}}{2}</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #10a -->
+  <exercise xml:id="ser-ratio-test">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md>\sum_{n=1}^{\infty} \frac{e^n}{n!}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Use the Ratio Test (factorials suggest it):</p>
+      <md><mrow>\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| = \lim_{n \to \infty} \frac{e^{n+1}}{(n + 1)!}\cdot\frac{n!}{e^n} = \lim_{n \to \infty} \frac{e}{n + 1} = 0 \lt 1</mrow></md>
+      <p>The series <alert>converges</alert>. (In fact its sum is <m>e^e - 1</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #10b -->
+  <exercise xml:id="ser-limit-comparison">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md>\sum_{n=1}^{\infty} \frac{100 + \sqrt{n}}{4n^2 - 6n + 1}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>For large <m>n</m> the terms behave like <m>\dfrac{\sqrt{n}}{4n^2} = \dfrac{1}{4n^{3/2}}</m>, so use the Limit Comparison Test with <m>b_n = \dfrac{1}{n^{3/2}}</m>:</p>
+      <md><mrow>\lim_{n \to \infty} \frac{a_n}{b_n} = \lim_{n \to \infty} \frac{(100 + \sqrt{n})\,n^{3/2}}{4n^2 - 6n + 1} = \lim_{n \to \infty} \frac{100n^{3/2} + n^2}{4n^2 - 6n + 1} = \frac{1}{4}</mrow></md>
+      <p>Since <m>0 \lt \frac{1}{4} \lt \infty</m> and <m>\sum \frac{1}{n^{3/2}}</m> is a convergent <m>p</m>-series (<m>p = \frac{3}{2} \gt 1</m>), the series <alert>converges</alert>.</p>
+      <p>(The <m>n = 1</m> term is negative, but the terms are positive for <m>n \ge 2</m>, and dropping one term does not affect convergence.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #11 -->
+  <exercise xml:id="ser-alternating-sqrt">
+    <statement>
+      <p>
+        Determine whether the series converges absolutely, converges conditionally, or diverges.
+        Justify your answer by stating the test used and showing how the test applies.
+        <md>\sum_{n=2}^{\infty} \frac{(-1)^n}{\sqrt{n - 1}}</md>
+      </p>
+    </statement>
+    <solution>
+      <p><em>Absolute convergence.</em> Take absolute values and reindex with <m>k = n - 1</m>:</p>
+      <md><mrow>\sum_{n=2}^{\infty} \frac{1}{\sqrt{n - 1}} = \sum_{k=1}^{\infty} \frac{1}{k^{1/2}}</mrow></md>
+      <p>This is a <m>p</m>-series with <m>p = \frac{1}{2} \le 1</m>, so it diverges. The series does not converge absolutely.</p>
+      <p><em>Alternating Series Test.</em> With <m>b_n = \frac{1}{\sqrt{n - 1}}</m>:</p>
+      <p><ul>
+        <li><m>b_n \gt 0</m> and <m>b_{n+1} = \frac{1}{\sqrt{n}} \lt \frac{1}{\sqrt{n - 1}} = b_n</m>, so <m>b_n</m> is decreasing;</li>
+        <li><m>\lim_{n \to \infty} b_n = 0</m>.</li>
+      </ul></p>
+      <p>So the alternating series converges. It converges but not absolutely, so it <alert>converges conditionally</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #12 -->
+  <exercise xml:id="ser-alternating-error">
+    <statement>
+      <p>
+        Suppose we approximate the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n!}</m> using the first 4 terms.
+        What is the maximum error? Leave your answer as a simplified fraction.
+      </p>
+    </statement>
+    <solution>
+      <p>The series is <m>-1 + \frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120} + \cdots</m>. It satisfies the Alternating Series Test: <m>b_n = \frac{1}{n!}</m> is decreasing and <m>b_n \to 0</m>.</p>
+      <p>By the Alternating Series Estimation Theorem, the error from using the first four terms is at most the first omitted term:</p>
+      <md><mrow>|R_4| \le b_5 = \frac{1}{5!} = \frac{1}{120}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #13 -->
+  <exercise xml:id="ser-cos-n-pi">
+    <introduction>
+      <p>Consider the series <md>\sum_{n=1}^{\infty} \frac{\cos(n\pi)}{n^2}</md>.</p>
+    </introduction>
+    <task>
+      <statement><p>Write out the first four terms and decide how to simplify <m>\cos(n\pi)</m>.</p></statement>
+      <solution>
+        <p>Since <m>\cos \pi = -1</m>, <m>\cos 2\pi = 1</m>, <m>\cos 3\pi = -1</m>, <m>\cos 4\pi = 1</m>, the first four terms are</p>
+        <md><mrow>-1 + \frac{1}{4} - \frac{1}{9} + \frac{1}{16}</mrow></md>
+        <p>In general <m>\cos(n\pi) = (-1)^n</m>, so the series is <m>\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Determine whether the series converges conditionally, converges absolutely, or diverges.
+          Justify your answer by stating the test used and showing how the test applies.
+        </p>
+      </statement>
+      <solution>
+        <p>Test for absolute convergence:</p>
+        <md><mrow>\sum_{n=1}^{\infty} \left| \frac{(-1)^n}{n^2} \right| = \sum_{n=1}^{\infty} \frac{1}{n^2}</mrow></md>
+        <p>This is a convergent <m>p</m>-series (<m>p = 2 \gt 1</m>), so the series <alert>converges absolutely</alert>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3, #14 -->
+  <exercise xml:id="ser-integral-test">
+    <task>
+      <statement>
+        <p>State the three conditions for the Integral Test that the real-valued function <m>y = \dfrac{1}{1 + x^2}</m> satisfies.</p>
+      </statement>
+      <solution>
+        <p>On <m>[1, \infty)</m>, the function <m>f(x) = \dfrac{1}{1 + x^2}</m> is</p>
+        <p><ul>
+          <li><alert>continuous</alert> (the denominator is never zero),</li>
+          <li><alert>positive</alert> (numerator and denominator are positive), and</li>
+          <li><alert>decreasing</alert>.</li>
+        </ul></p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Find the derivative, state which condition from part (a) it shows, and explain why.</p>
+      </statement>
+      <solution>
+        <md><mrow>f'(x) = -\frac{2x}{(1 + x^2)^2}</mrow></md>
+        <p>For <m>x \ge 1</m>, the numerator <m>-2x</m> is negative and the denominator is positive, so <m>f'(x) \lt 0</m>. This shows <m>f</m> is <em>decreasing</em>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Use the Integral Test to determine whether the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{1 + n^2}</m> is convergent or divergent.</p>
+      </statement>
+      <solution>
+        <md>
+          <mrow>\int_1^\infty \frac{1}{1 + x^2}\dx &amp;= \lim_{t \to \infty} \big[ \arctan x \big]_1^t = \lim_{t \to \infty} \arctan t - \arctan 1</mrow>
+          <mrow>&amp;= \frac{\pi}{2} - \frac{\pi}{4} = \frac{\pi}{4}</mrow>
+        </md>
+        <p>The integral converges, so by the Integral Test the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{1 + n^2}</m> <alert>converges</alert>. (The integral's value is not the sum of the series.)</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #1 -->
+  <exercise xml:id="ser2-comparison-statements">
+    <statement>
+      <p>
+        Which <em>two</em> of the following statements are true?
+        <ol marker="(a)">
+          <li>If <m>0 \lt a_n \le b_n</m> and <m>\sum a_n</m> diverges, then <m>\sum b_n</m> diverges.</li>
+          <li>If <m>0 \lt a_n \le b_n</m> and <m>\sum a_n</m> converges, then <m>\sum b_n</m> converges.</li>
+          <li>If <m>0 \lt a_n \le b_n</m> and <m>\sum b_n</m> diverges, then <m>\sum a_n</m> diverges.</li>
+          <li>If <m>0 \lt a_n \le b_n</m> and <m>\sum b_n</m> converges, then <m>\sum a_n</m> converges.</li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p><alert>(a) and (d)</alert>, the two halves of the Direct Comparison Test. A series larger than a divergent series diverges, and a series smaller than a convergent series converges.</p>
+      <p>Statements (b) and (c) can fail. For (b): <m>\frac{1}{n^2} \le \frac{1}{n}</m> and <m>\sum \frac{1}{n^2}</m> converges, but <m>\sum \frac{1}{n}</m> diverges. For (c): <m>\frac{1}{n^2} \le \frac{1}{n}</m> and <m>\sum \frac{1}{n}</m> diverges, but <m>\sum \frac{1}{n^2}</m> converges.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #2 (first term corrected from 1 to 1/2) -->
+  <exercise xml:id="ser2-misleading-terms">
+    <statement>
+      <p>
+        The size of the terms of a series can be misleading. Of the two series below, one converges and one diverges.
+        Determine which is which, and justify each answer with the appropriate test.
+        <ol marker="(a)">
+          <li><m>\displaystyle\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \cdots = \sum_{n=1}^{\infty} \frac{1}{2^n}</m></li>
+          <li><m>\displaystyle\frac{1}{400} + \frac{1}{800} + \frac{1}{1200} + \frac{1}{1600} + \cdots = \sum_{n=1}^{\infty} \frac{1}{400n}</m></li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p><ul>
+        <li>(a) <alert>Converges.</alert> It is a geometric series with <m>r = \frac{1}{2}</m> and <m>|r| \lt 1</m>. Its sum is <m>\frac{1/2}{1 - 1/2} = 1</m>.</li>
+        <li>(b) <alert>Diverges.</alert> <m>\displaystyle\sum \frac{1}{400n} = \frac{1}{400}\sum \frac{1}{n}</m> is a constant multiple of the harmonic series (a <m>p</m>-series with <m>p = 1</m>), which diverges.</li>
+      </ul></p>
+      <p>Even though the terms of (b) start out much smaller, they shrink too slowly (like <m>\frac{1}{n}</m>), while the terms of (a) shrink geometrically.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #3 -->
+  <exercise xml:id="ser2-repeating-decimal">
+    <introduction>
+      <p>Express the number <m>0.\overline{5} = 0.5555\ldots</m> as a ratio of integers.</p>
+    </introduction>
+    <task>
+      <statement><p>Write the repeating decimal as a geometric series.</p></statement>
+      <solution>
+        <md><mrow>0.5555\ldots = \frac{5}{10} + \frac{5}{100} + \frac{5}{1000} + \cdots = \sum_{n=1}^{\infty} 5\left(\frac{1}{10}\right)^n</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>State the first term <m>a</m> of the geometric series.</p></statement>
+      <solution><p><m>a = \frac{5}{10} = \frac{1}{2}</m></p></solution>
+    </task>
+    <task>
+      <statement><p>State the common ratio <m>r</m> of the geometric series.</p></statement>
+      <solution><p><m>r = \frac{1}{10}</m></p></solution>
+    </task>
+    <task>
+      <statement><p>State the formula for the sum <m>S</m> of a geometric series.</p></statement>
+      <solution><p><m>S = \dfrac{a}{1 - r}</m>, valid when <m>|r| \lt 1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Express the number as a simplified ratio of integers by finding the sum of the series.</p></statement>
+      <solution>
+        <md><mrow>S = \frac{1/2}{1 - 1/10} = \frac{1/2}{9/10} = \frac{10}{18} = \frac{5}{9}</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #4 -->
+  <exercise xml:id="ser2-telescoping">
+    <introduction>
+      <p>
+        Determine whether the series is convergent or divergent.
+        <md><mrow>\sum_{n=1}^{\infty} \left( \frac{3}{n} - \frac{3}{n + 2} \right)</mrow></md>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Write the <m>n</m>th partial sum, <m>s_n</m>, and simplify.</p></statement>
+      <solution>
+        <p>Each <m>-\frac{3}{k+2}</m> cancels a positive term two places later, leaving the first two positive terms and the last two negative terms:</p>
+        <md>
+          <mrow>s_n &amp;= \left( 3 - \tfrac{3}{3} \right) + \left( \tfrac{3}{2} - \tfrac{3}{4} \right) + \left( \tfrac{3}{3} - \tfrac{3}{5} \right) + \cdots + \left( \tfrac{3}{n} - \tfrac{3}{n + 2} \right)</mrow>
+          <mrow>&amp;= 3 + \frac{3}{2} - \frac{3}{n + 1} - \frac{3}{n + 2} = \frac{9}{2} - \frac{3}{n + 1} - \frac{3}{n + 2}</mrow>
+        </md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\displaystyle\lim_{n \to \infty} s_n</m>.</p></statement>
+      <solution><md><mrow>\lim_{n \to \infty} s_n = \frac{9}{2} - 0 - 0 = \frac{9}{2}</mrow></md></solution>
+    </task>
+    <task>
+      <statement><p>Does the series converge or diverge?</p></statement>
+      <solution><p><alert>Converges</alert>, to <m>\frac{9}{2}</m>, because the partial sums have a finite limit.</p></solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #5 -->
+  <exercise xml:id="ser2-find-formula">
+    <introduction>
+      <p>Consider the series <md><mrow>\frac{2}{3} + \frac{3}{4} + \frac{4}{5} + \frac{5}{6} + \cdots</mrow></md></p>
+    </introduction>
+    <task>
+      <statement><p>Write the series in the form <m>\displaystyle\sum_{n=1}^{\infty} a_n</m> (that is, starting with <m>n = 1</m>).</p></statement>
+      <solution><md><mrow>\sum_{n=1}^{\infty} \frac{n + 1}{n + 2}</mrow></md></solution>
+    </task>
+    <task>
+      <statement><p>Determine whether the series converges or diverges. Clearly identify the test used.</p></statement>
+      <solution>
+        <p>By the Test for Divergence:</p>
+        <md><mrow>\lim_{n \to \infty} \frac{n + 1}{n + 2} = 1 \ne 0</mrow></md>
+        <p>so the series <alert>diverges</alert>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6a -->
+  <exercise xml:id="ser2-geometric-diverge">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=0}^{\infty} \frac{(-4)^{n+1}}{e^n}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>Rewrite the terms: <m>\dfrac{(-4)^{n+1}}{e^n} = -4\left(-\dfrac{4}{e}\right)^n</m>. This is a geometric series with ratio <m>r = -\frac{4}{e}</m>.</p>
+      <p>Since <m>|r| = \frac{4}{e} \approx 1.47 \gt 1</m>, the series <alert>diverges</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6b -->
+  <exercise xml:id="ser2-ln-over-n5">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=1}^{\infty} \frac{\ln n}{n^5}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>Use the Direct Comparison Test. For <m>n \ge 1</m>, <m>0 \le \ln n \lt n</m>, so</p>
+      <md><mrow>0 \le \frac{\ln n}{n^5} \lt \frac{n}{n^5} = \frac{1}{n^4}</mrow></md>
+      <p>The series <m>\sum \frac{1}{n^4}</m> is a convergent <m>p</m>-series (<m>p = 4 \gt 1</m>), so the given series <alert>converges</alert>.</p>
+      <p>(The Integral Test also works, but takes more effort.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6c -->
+  <exercise xml:id="ser2-arctan-power">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=1}^{\infty} \left( \arctan n \right)^n</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>The terms are an <m>n</m>th power, so use the Root Test:</p>
+      <md><mrow>\lim_{n \to \infty} \sqrt[n]{(\arctan n)^n} = \lim_{n \to \infty} \arctan n = \frac{\pi}{2} \approx 1.57 \gt 1</mrow></md>
+      <p>The series <alert>diverges</alert>. (The Test for Divergence also works: <m>\arctan n \gt 1</m> for <m>n \ge 2</m>, so the terms grow without bound.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6d -->
+  <exercise xml:id="ser2-limit-comparison">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=1}^{\infty} \frac{\sqrt{n} + 2}{n + 3}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>For large <m>n</m> the terms behave like <m>\frac{\sqrt{n}}{n} = \frac{1}{\sqrt{n}}</m>, so use the Limit Comparison Test with <m>b_n = \frac{1}{n^{1/2}}</m>:</p>
+      <md><mrow>\lim_{n \to \infty} \frac{a_n}{b_n} = \lim_{n \to \infty} \frac{(\sqrt{n} + 2)\sqrt{n}}{n + 3} = \lim_{n \to \infty} \frac{n + 2\sqrt{n}}{n + 3} = 1</mrow></md>
+      <p>Since <m>0 \lt 1 \lt \infty</m> and <m>\sum \frac{1}{n^{1/2}}</m> is a divergent <m>p</m>-series (<m>p = \frac{1}{2} \le 1</m>), the given series <alert>diverges</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6e -->
+  <exercise xml:id="ser2-ratio-test">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=1}^{\infty} \frac{2^n\,n^3}{n!}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>Factorials and powers suggest the Ratio Test:</p>
+      <md>
+        <mrow>\lim_{n \to \infty} \left| \frac{a_{n+1}}{a_n} \right| &amp;= \lim_{n \to \infty} \frac{2^{n+1}(n + 1)^3}{(n + 1)!}\cdot\frac{n!}{2^n n^3} = \lim_{n \to \infty} \frac{2(n + 1)^3}{(n + 1)\,n^3}</mrow>
+        <mrow>&amp;= \lim_{n \to \infty} \frac{2(n + 1)^2}{n^3} = 0 \lt 1</mrow>
+      </md>
+      <p>The series <alert>converges</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #6f -->
+  <exercise xml:id="ser2-sum-of-two">
+    <statement>
+      <p>
+        Determine whether the series converges or diverges. Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=1}^{\infty} \left( \frac{(-1)^n}{n} + \frac{1}{n^{\pi}} \right)</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>Split it into two series and test each one:</p>
+      <p><ul>
+        <li><m>\sum \frac{(-1)^n}{n}</m> converges by the Alternating Series Test: <m>b_n = \frac{1}{n}</m> is decreasing and <m>b_n \to 0</m>.</li>
+        <li><m>\sum \frac{1}{n^{\pi}}</m> is a convergent <m>p</m>-series, since <m>p = \pi \gt 1</m>.</li>
+      </ul></p>
+      <p>The sum of two convergent series converges, so the series <alert>converges</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #7 (starting index corrected from n = 1 to n = 2) -->
+  <exercise xml:id="ser2-alternating-cube-root">
+    <statement>
+      <p>
+        Determine whether the series converges absolutely, converges conditionally, or diverges.
+        Justify your answer by stating the test used and showing how the test applies.
+        <md><mrow>\sum_{n=2}^{\infty} \frac{(-1)^n}{\sqrt[3]{n} - 1}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p><em>Absolute convergence.</em> For <m>n \ge 2</m>, <m>0 \lt \sqrt[3]{n} - 1 \lt \sqrt[3]{n}</m>, so</p>
+      <md><mrow>\left| \frac{(-1)^n}{\sqrt[3]{n} - 1} \right| = \frac{1}{\sqrt[3]{n} - 1} \gt \frac{1}{n^{1/3}}</mrow></md>
+      <p>The series <m>\sum \frac{1}{n^{1/3}}</m> is a divergent <m>p</m>-series (<m>p = \frac{1}{3} \le 1</m>), so by the Direct Comparison Test the series of absolute values diverges. The series does not converge absolutely.</p>
+      <p><em>Alternating Series Test.</em> With <m>b_n = \frac{1}{\sqrt[3]{n} - 1}</m>:</p>
+      <p><ul>
+        <li><m>b_n \gt 0</m>, and <m>b_n</m> is decreasing because <m>\sqrt[3]{n} - 1</m> increases;</li>
+        <li><m>\lim_{n \to \infty} b_n = 0</m>.</li>
+      </ul></p>
+      <p>So the series converges. It converges but not absolutely, so it <alert>converges conditionally</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3 (set 2), #8 -->
+  <exercise xml:id="ser2-integral-test">
+    <task>
+      <statement>
+        <p>State the three conditions for the Integral Test that the real-valued function <m>y = \dfrac{1}{(x + 1)^2}</m> satisfies.</p>
+      </statement>
+      <solution>
+        <p>On <m>[1, \infty)</m>, <m>f(x) = \dfrac{1}{(x + 1)^2}</m> is</p>
+        <p><ul>
+          <li><alert>continuous</alert> (the denominator is never zero there),</li>
+          <li><alert>positive</alert>, and</li>
+          <li><alert>decreasing</alert>, since <m>f'(x) = -\dfrac{2}{(x + 1)^3} \lt 0</m> for <m>x \ge 1</m>.</li>
+        </ul></p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Use the Integral Test to determine whether the series <m>\displaystyle\sum_{n=1}^{\infty} \frac{1}{(n + 1)^2}</m> is convergent or divergent.</p>
+      </statement>
+      <solution>
+        <md>
+          <mrow>\int_1^\infty \frac{1}{(x + 1)^2}\dx &amp;= \lim_{t \to \infty} \left[ -\frac{1}{x + 1} \right]_1^t = \lim_{t \to \infty} \left( -\frac{1}{t + 1} + \frac{1}{2} \right) = \frac{1}{2}</mrow>
+        </md>
+        <p>The integral converges, so by the Integral Test the series <alert>converges</alert>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+</section>

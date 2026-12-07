@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<pretext xml:lang="en-US" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <xi:include href="./docinfo.ptx" />
+
+  <article xml:id="calc2-problems">
+    <title>SDSU MATH 125 Calculus II Practice Problems</title>
+
+    <frontmatter>
+      <abstract>
+        <p>
+          Practice problems from Calculus II exams, grouped by topic.
+          Each problem has a solution you can expand after you try it.
+        </p>
+        <!-- Web version only: link to the random-problem page (assets/practice/). -->
+        <p component="web">
+          <alert><url href="external/practice/index.html" visual="external/practice/index.html">Get a random practice problem</url></alert>,
+          or choose a topic from the contents to see all of its problems.
+        </p>
+      </abstract>
+    </frontmatter>
+
+    <xi:include href="./sec-integration-techniques.ptx" />
+    <xi:include href="./sec-limits-improper.ptx" />
+    <xi:include href="./sec-applications.ptx" />
+    <xi:include href="./sec-sequences.ptx" />
+    <xi:include href="./sec-series.ptx" />
+    <xi:include href="./sec-power-series.ptx" />
+    <xi:include href="./sec-parametric-polar.ptx" />
+
+  </article>
+</pretext>

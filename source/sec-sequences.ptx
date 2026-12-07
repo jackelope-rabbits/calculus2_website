@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-sequences">
+  <title>Sequences</title>
+
+  <!-- Web version only: link to the random-problem page with this topic selected. -->
+  <introduction component="web">
+    <p><url href="external/practice/index.html?topic=sec-sequences" visual="external/practice/index.html?topic=sec-sequences">Practice with a random problem from this topic</url>.</p>
+  </introduction>
+
+  <!-- Source: Exam 2, #9 -->
+  <exercise xml:id="seq-general-term">
+    <statement>
+      <p>
+        Find a formula for the general term <m>a_n</m> of the sequence below, starting with <m>n = 1</m>.
+        <md>-\frac{3}{4},\ \frac{4}{8},\ -\frac{5}{16},\ \frac{6}{32},\ \ldots</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Look at each piece separately:</p>
+      <p><ul>
+        <li>Signs alternate, starting negative: <m>(-1)^n</m>.</li>
+        <li>Numerators are <m>3, 4, 5, 6, \ldots</m>: <m>n + 2</m>.</li>
+        <li>Denominators are <m>4, 8, 16, 32, \ldots</m>: <m>2^{n+1}</m>.</li>
+      </ul></p>
+      <md><mrow>a_n = \frac{(-1)^n (n + 2)}{2^{n+1}}</mrow></md>
+      <p>Check: <m>a_1 = -\frac{3}{4}</m>, <m>a_2 = \frac{4}{8}</m>, <m>a_3 = -\frac{5}{16}</m>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2, #10 -->
+  <exercise xml:id="seq-increasing-bounded">
+    <introduction>
+      <p>
+        Consider the sequences
+        <ol marker="i.">
+          <li><m>a_n = \dfrac{1}{2n + 3}</m></li>
+          <li><m>a_n = \arctan(\ln n)</m></li>
+        </ol>
+        Choose all that apply.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Which sequences are increasing?</p></statement>
+      <solution>
+        <p><alert>Only (ii).</alert></p>
+        <p><ul>
+          <li>(i) The denominator <m>2n + 3</m> increases, so <m>a_n = \frac{1}{2n + 3}</m> <em>decreases</em>.</li>
+          <li>(ii) Both <m>\ln n</m> and <m>\arctan</m> are increasing functions, so their composition <m>\arctan(\ln n)</m> is increasing.</li>
+        </ul></p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Which sequences are bounded?</p></statement>
+      <solution>
+        <p><alert>Both (i) and (ii).</alert></p>
+        <p><ul>
+          <li>(i) <m>0 \lt \frac{1}{2n + 3} \le \frac{1}{5}</m> for all <m>n \ge 1</m>.</li>
+          <li>(ii) <m>\ln n \ge 0</m> for <m>n \ge 1</m>, and the range of arctangent gives <m>0 \le \arctan(\ln n) \lt \frac{\pi}{2}</m>.</li>
+        </ul></p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2, #11a -->
+  <exercise xml:id="seq-factorial-ratio">
+    <statement>
+      <p>
+        Using limit notation, determine whether the sequence converges or diverges.
+        <md>a_n = \frac{(n - 1)!}{n!}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Since <m>n! = n\cdot(n - 1)!</m>,</p>
+      <md><mrow>\lim_{n \to \infty} \frac{(n - 1)!}{n!} = \lim_{n \to \infty} \frac{(n - 1)!}{n\,(n - 1)!} = \lim_{n \to \infty} \frac{1}{n} = 0</mrow></md>
+      <p>The sequence <alert>converges</alert> to <m>0</m>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2, #11b -->
+  <exercise xml:id="seq-log-denominator">
+    <statement>
+      <p>
+        Using limit notation, determine whether the sequence converges or diverges.
+        <md>a_n = \frac{2n + 1}{\ln n}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>This has the form <m>\frac{\infty}{\infty}</m>. Apply L'Hospital's Rule to the function <m>f(x) = \frac{2x + 1}{\ln x}</m>:</p>
+      <md><mrow>\lim_{x \to \infty} \frac{2x + 1}{\ln x} \overset{\text{L'H}}{=} \lim_{x \to \infty} \frac{2}{1/x} = \lim_{x \to \infty} 2x = \infty</mrow></md>
+      <p>So <m>\lim_{n \to \infty} a_n = \infty</m> and the sequence <alert>diverges</alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 3, #1 -->
+  <exercise xml:id="seq-rational">
+    <introduction>
+      <p>
+        Consider the sequence <m>a_n = \dfrac{3n + 2}{1 + 2n}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>\displaystyle\lim_{n \to \infty} a_n</m>.</p></statement>
+      <solution>
+        <p>Divide the numerator and denominator by <m>n</m>:</p>
+        <md><mrow>\lim_{n \to \infty} \frac{3n + 2}{1 + 2n} = \lim_{n \to \infty} \frac{3 + 2/n}{1/n + 2} = \frac{3}{2}</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Does the sequence converge?</p></statement>
+      <solution>
+        <p><alert>Yes.</alert> The limit exists and is finite, so the sequence converges to <m>\frac{3}{2}</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #10 -->
+  <exercise xml:id="seq2-general-term">
+    <statement>
+      <p>
+        Find a formula for the general term <m>a_n</m> of the sequence below, starting with <m>n = 1</m>.
+        <md><mrow>\frac{1}{1\cdot 2},\ -\frac{8}{1\cdot 2\cdot 3},\ \frac{27}{1\cdot 2\cdot 3\cdot 4},\ -\frac{64}{1\cdot 2\cdot 3\cdot 4\cdot 5},\ \ldots</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p><ul>
+        <li>Signs alternate, starting positive: <m>(-1)^{n+1}</m>.</li>
+        <li>Numerators are <m>1, 8, 27, 64, \ldots</m>: <m>n^3</m>.</li>
+        <li>Denominators are <m>2!, 3!, 4!, 5!, \ldots</m>: <m>(n + 1)!</m>.</li>
+      </ul></p>
+      <md><mrow>a_n = \frac{(-1)^{n+1}\,n^3}{(n + 1)!}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #11 -->
+  <exercise xml:id="seq2-true-false">
+    <introduction><p>True or false?</p></introduction>
+    <task>
+      <statement><p>The sequence <m>\left\{ \left(\frac{3}{2}\right)^n \right\}</m> converges.</p></statement>
+      <solution><p><alert>False.</alert> Since <m>\frac{3}{2} \gt 1</m>, <m>\left(\frac{3}{2}\right)^n \to \infty</m>, so the sequence diverges.</p></solution>
+    </task>
+    <task>
+      <statement><p>The sequence <m>\left\{ e^{1/n} \right\}</m> is bounded.</p></statement>
+      <solution><p><alert>True.</alert> For <m>n \ge 1</m>, <m>0 \lt \frac{1}{n} \le 1</m>, so <m>1 \lt e^{1/n} \le e</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>The sequence <m>\left\{ e^{1/n} \right\}</m> is decreasing.</p></statement>
+      <solution><p><alert>True.</alert> As <m>n</m> increases, <m>\frac{1}{n}</m> decreases, and <m>e^x</m> is an increasing function, so <m>e^{1/n}</m> decreases (toward <m>e^0 = 1</m>).</p></solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #12a -->
+  <exercise xml:id="seq2-exp-rational">
+    <statement>
+      <p>
+        Determine whether the sequence converges or diverges. If it converges, find its limit.
+        <md><mrow>a_n = e^{n/(n + 1)}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>The exponent has limit <m>\lim_{n \to \infty} \frac{n}{n + 1} = 1</m>. Since <m>e^x</m> is continuous,</p>
+      <md><mrow>\lim_{n \to \infty} e^{n/(n + 1)} = e^1 = e</mrow></md>
+      <p>The sequence <alert>converges</alert> to <m>e</m>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #12b -->
+  <exercise xml:id="seq2-ln-over-n">
+    <statement>
+      <p>
+        Determine whether the sequence converges or diverges. If it converges, find its limit.
+        <md><mrow>a_n = \frac{\ln n}{n}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>This has the form <m>\frac{\infty}{\infty}</m>. Apply L'Hospital's Rule to <m>f(x) = \frac{\ln x}{x}</m>:</p>
+      <md><mrow>\lim_{x \to \infty} \frac{\ln x}{x} \overset{\text{L'H}}{=} \lim_{x \to \infty} \frac{1/x}{1} = 0</mrow></md>
+      <p>The sequence <alert>converges</alert> to <m>0</m>.</p>
+    </solution>
+  </exercise>
+
+</section>

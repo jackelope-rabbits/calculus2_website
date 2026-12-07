@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Practice Problem · Calculus II</title>
+
+  <!-- PreTeXt's own styles, so problems look the same as in the full problem set.
+       This page is served from external/practice/, two folders below the site root. -->
+  <link rel="stylesheet" href="../../_static/pretext/fonts/material-symbols-outlined.css">
+  <link rel="stylesheet" href="../../_static/pretext/css/theme.css">
+  <link rel="stylesheet" href="practice.css">
+
+  <script>
+    // MathJax settings matching PreTeXt's: only elements marked "process-math" are typeset.
+    // Macros such as \lt and \dx are copied from the problem pages when they load.
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        tags: "none",
+        packages: { "[+]": ["color"] }
+      },
+      loader: { load: ["[tex]/color"] },
+      options: {
+        ignoreHtmlClass: "tex2jax_ignore|ignore-math",
+        processHtmlClass: "process-math"
+      },
+      chtml: { scale: 0.98, mtextInheritFont: true },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  <script defer src="practice.js"></script>
+</head>
+
+<body class="pretext article ignore-math">
+  <div class="ptx-page">
+    <main class="ptx-main">
+      <div id="ptx-content" class="ptx-content">
+
+        <header class="practice-header">
+          <h1 class="heading">Random Practice Problem</h1>
+          <p class="practice-subtitle">Calculus II</p>
+        </header>
+
+        <form class="practice-controls" id="practice-controls">
+          <label for="topic-select">Topic</label>
+          <select id="topic-select" disabled>
+            <option value="all">All topics</option>
+          </select>
+          <button type="submit" id="new-problem" class="practice-button" disabled>New problem</button>
+        </form>
+
+        <p class="practice-status" id="practice-status" role="status">Loading problems…</p>
+
+        <div id="problem-area" class="practice-problem" aria-live="polite"></div>
+
+        <p class="practice-meta" id="problem-meta" hidden></p>
+
+        <footer class="practice-footer">
+          <a href="../../index.html">Browse all problems by topic</a>
+        </footer>
+
+        <!-- Holds the LaTeX macros copied from the problem pages so MathJax knows them. -->
+        <div id="latex-macros" class="process-math" style="display:none"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

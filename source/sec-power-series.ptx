@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-power-series">
+  <title>Power Series and Taylor Series</title>
+
+  <!-- Web version only: link to the random-problem page with this topic selected. -->
+  <introduction component="web">
+    <p><url href="external/practice/index.html?topic=sec-power-series" visual="external/practice/index.html?topic=sec-power-series">Practice with a random problem from this topic</url>.</p>
+  </introduction>
+
+  <!-- Source: Exam 4, #1 -->
+  <exercise xml:id="ps-interval-1">
+    <statement>
+      <p>
+        Find the radius of convergence and the interval of convergence for the power series.
+        <md>\sum_{n=1}^{\infty} (-1)^n \frac{(x - 1)^n}{n\,2^n}</md>
+      </p>
+    </statement>
+    <solution>
+      <p><em>Ratio Test.</em></p>
+      <md><mrow>\lim_{n \to \infty} \left| \frac{(x - 1)^{n+1}}{(n + 1)\,2^{n+1}}\cdot\frac{n\,2^n}{(x - 1)^n} \right| = \lim_{n \to \infty} \frac{n}{n + 1}\cdot\frac{|x - 1|}{2} = \frac{|x - 1|}{2}</mrow></md>
+      <p>The series converges when <m>\frac{|x - 1|}{2} \lt 1</m>, that is, <m>|x - 1| \lt 2</m>. So the <alert>radius of convergence is <m>R = 2</m></alert>, and the series converges for <m>-1 \lt x \lt 3</m>.</p>
+      <p><em>Check the endpoints.</em></p>
+      <p><ul>
+        <li><m>x = 3</m>: <m>\displaystyle\sum \frac{(-1)^n 2^n}{n\,2^n} = \sum \frac{(-1)^n}{n}</m>, the alternating harmonic series, which converges by the Alternating Series Test.</li>
+        <li><m>x = -1</m>: <m>\displaystyle\sum \frac{(-1)^n (-2)^n}{n\,2^n} = \sum \frac{1}{n}</m>, the harmonic series, which diverges.</li>
+      </ul></p>
+      <p>The <alert>interval of convergence is <m>(-1, 3]</m></alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #2 -->
+  <exercise xml:id="ps-representation">
+    <statement>
+      <p>
+        Find a power series representation for the function and determine the radius of convergence. Simplify your answer.
+        <md>f(x) = \frac{1}{3 + 9x^2}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Factor to match the geometric series <m>\frac{1}{1 - u} = \sum u^n</m> for <m>|u| \lt 1</m>:</p>
+      <md>
+        <mrow>\frac{1}{3 + 9x^2} &amp;= \frac{1}{3}\cdot\frac{1}{1 - (-3x^2)} = \frac{1}{3}\sum_{n=0}^{\infty} (-3x^2)^n</mrow>
+        <mrow>&amp;= \sum_{n=0}^{\infty} (-1)^n 3^{n-1} x^{2n} = \frac{1}{3} - x^2 + 3x^4 - 9x^6 + \cdots</mrow>
+      </md>
+      <p>This is valid when <m>|-3x^2| \lt 1</m>, that is, <m>x^2 \lt \frac{1}{3}</m>. So the radius of convergence is <m>R = \dfrac{1}{\sqrt{3}}</m>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #3 -->
+  <exercise xml:id="ps-exponential">
+    <introduction>
+      <p>Let <md>f(x) = \sum_{n=0}^{\infty} \frac{x^n}{n!}</md>.</p>
+    </introduction>
+    <task>
+      <statement><p>Using the Ratio Test, find the radius of convergence for <m>f(x)</m>.</p></statement>
+      <solution>
+        <md><mrow>\lim_{n \to \infty} \left| \frac{x^{n+1}}{(n + 1)!}\cdot\frac{n!}{x^n} \right| = \lim_{n \to \infty} \frac{|x|}{n + 1} = 0 \lt 1</mrow></md>
+        <p>for every <m>x</m>. So the series converges for all <m>x</m> and <m>R = \infty</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find the derivative <m>f'(x)</m> of the power series for <m>f(x)</m>. Simplify your answer.</p></statement>
+      <solution>
+        <p>Differentiate term by term. The <m>n = 0</m> term is the constant <m>1</m>, whose derivative is <m>0</m>:</p>
+        <md>
+          <mrow>f'(x) &amp;= \sum_{n=1}^{\infty} \frac{n\,x^{n-1}}{n!} = \sum_{n=1}^{\infty} \frac{x^{n-1}}{(n - 1)!}</mrow>
+          <mrow>&amp;= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots</mrow>
+        </md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>True or false: <m>f(x) = f'(x)</m>. Whichever you choose, explain why.</p></statement>
+      <solution>
+        <p><alert>True.</alert> Reindexing with <m>k = n - 1</m> gives <m>f'(x) = \displaystyle\sum_{k=0}^{\infty} \frac{x^k}{k!}</m>, which is exactly the series for <m>f(x)</m>. Writing out the terms shows the same thing: both are <m>1 + x + \frac{x^2}{2!} + \cdots</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Identify the function <m>f</m>: the series above is a power series representation of which familiar function?</p></statement>
+      <solution>
+        <p><m>f(x) = e^x</m>. It is the function that equals its own derivative and has <m>f(0) = 1</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4, #4 -->
+  <exercise xml:id="ps-integral">
+    <statement>
+      <p>
+        Evaluate the indefinite integral using a power series.
+        <md>\int \frac{e^{x^2}}{x}\dx</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Start from <m>e^u = \sum_{n=0}^{\infty} \frac{u^n}{n!}</m> with <m>u = x^2</m>, then divide by <m>x</m>:</p>
+      <md>
+        <mrow>\frac{e^{x^2}}{x} &amp;= \frac{1}{x}\sum_{n=0}^{\infty} \frac{x^{2n}}{n!} = \frac{1}{x} + \sum_{n=1}^{\infty} \frac{x^{2n-1}}{n!}</mrow>
+      </md>
+      <p>Integrate term by term:</p>
+      <md>
+        <mrow>\int \frac{e^{x^2}}{x}\dx &amp;= \ln|x| + \sum_{n=1}^{\infty} \frac{x^{2n}}{2n\cdot n!} + C</mrow>
+        <mrow>&amp;= \ln|x| + \frac{x^2}{2} + \frac{x^4}{8} + \frac{x^6}{36} + \cdots + C</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #5a -->
+  <exercise xml:id="ps-sum-cos">
+    <statement>
+      <p>
+        Find the sum of the series. Simplify your answer.
+        <md>\sum_{n=0}^{\infty} (-1)^n \frac{(\pi/3)^{2n}}{(2n)!}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Compare with the Maclaurin series <m>\cos x = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{2n}}{(2n)!}</m>. The given series is this with <m>x = \frac{\pi}{3}</m>:</p>
+      <md><mrow>\sum_{n=0}^{\infty} (-1)^n \frac{(\pi/3)^{2n}}{(2n)!} = \cos\frac{\pi}{3} = \frac{1}{2}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #5b -->
+  <exercise xml:id="ps-sum-arctan">
+    <statement>
+      <p>
+        Find the sum of the series. Simplify your answer.
+        <md>\sum_{n=0}^{\infty} (-1)^n \frac{\left(1/\sqrt{3}\right)^{2n+1}}{2n + 1}</md>
+      </p>
+    </statement>
+    <solution>
+      <p>Compare with <m>\arctan x = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{2n + 1}</m>, valid for <m>|x| \le 1</m>. The given series is this with <m>x = \frac{1}{\sqrt{3}}</m>:</p>
+      <md><mrow>\sum_{n=0}^{\infty} (-1)^n \frac{\left(1/\sqrt{3}\right)^{2n+1}}{2n + 1} = \arctan\frac{1}{\sqrt{3}} = \frac{\pi}{6}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #6 -->
+  <exercise xml:id="ps-taylor-sin">
+    <statement>
+      <p>
+        Fill in the table below, then use it to find the third-degree Taylor polynomial <m>T_3(x)</m>
+        for the function <m>f(x) = \sin x</m> at <m>a = \pi/6</m>. Simplify the values in the last column.
+      </p>
+      <tabular halign="center" top="minor" left="minor" right="minor" bottom="minor">
+        <col width="10%"/>
+        <col width="35%"/>
+        <col width="35%"/>
+        <row header="yes" bottom="minor">
+          <cell><m>n</m></cell>
+          <cell><m>f^{(n)}(x)</m></cell>
+          <cell><m>f^{(n)}(\pi/6)</m></cell>
+        </row>
+        <row bottom="minor"><cell>0</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>1</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>2</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>3</cell><cell/><cell/></row>
+      </tabular>
+    </statement>
+    <solution>
+      <tabular halign="center" top="minor" left="minor" right="minor" bottom="minor">
+        <row header="yes" bottom="minor">
+          <cell><m>n</m></cell>
+          <cell><m>f^{(n)}(x)</m></cell>
+          <cell><m>f^{(n)}(\pi/6)</m></cell>
+        </row>
+        <row bottom="minor"><cell>0</cell><cell><m>\sin x</m></cell><cell><m>\tfrac{1}{2}</m></cell></row>
+        <row bottom="minor"><cell>1</cell><cell><m>\cos x</m></cell><cell><m>\tfrac{\sqrt{3}}{2}</m></cell></row>
+        <row bottom="minor"><cell>2</cell><cell><m>-\sin x</m></cell><cell><m>-\tfrac{1}{2}</m></cell></row>
+        <row bottom="minor"><cell>3</cell><cell><m>-\cos x</m></cell><cell><m>-\tfrac{\sqrt{3}}{2}</m></cell></row>
+      </tabular>
+      <p>Use <m>T_3(x) = \displaystyle\sum_{n=0}^{3} \frac{f^{(n)}(a)}{n!}(x - a)^n</m> with <m>a = \frac{\pi}{6}</m>:</p>
+      <md>
+        <mrow>T_3(x) &amp;= \frac{1}{2} + \frac{\sqrt{3}}{2}\left(x - \frac{\pi}{6}\right) - \frac{1/2}{2!}\left(x - \frac{\pi}{6}\right)^2 - \frac{\sqrt{3}/2}{3!}\left(x - \frac{\pi}{6}\right)^3</mrow>
+        <mrow>&amp;= \frac{1}{2} + \frac{\sqrt{3}}{2}\left(x - \frac{\pi}{6}\right) - \frac{1}{4}\left(x - \frac{\pi}{6}\right)^2 - \frac{\sqrt{3}}{12}\left(x - \frac{\pi}{6}\right)^3</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #1a -->
+  <exercise xml:id="ps2-interval-sqrt">
+    <statement>
+      <p>
+        Find the radius of convergence and the interval of convergence for the power series.
+        <md><mrow>\sum_{n=1}^{\infty} \frac{3^n (x - 1)^n}{\sqrt{n}}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p><em>Ratio Test.</em></p>
+      <md><mrow>\lim_{n \to \infty} \left| \frac{3^{n+1}(x - 1)^{n+1}}{\sqrt{n + 1}}\cdot\frac{\sqrt{n}}{3^n (x - 1)^n} \right| = \lim_{n \to \infty} 3|x - 1|\sqrt{\frac{n}{n + 1}} = 3|x - 1|</mrow></md>
+      <p>The series converges when <m>3|x - 1| \lt 1</m>, that is, <m>|x - 1| \lt \frac{1}{3}</m>. So the <alert>radius of convergence is <m>R = \frac{1}{3}</m></alert>, and the series converges for <m>\frac{2}{3} \lt x \lt \frac{4}{3}</m>.</p>
+      <p><em>Check the endpoints.</em></p>
+      <p><ul>
+        <li><m>x = \frac{4}{3}</m>: <m>3^n\left(\frac{1}{3}\right)^n = 1</m>, giving <m>\sum \frac{1}{\sqrt{n}}</m>, a divergent <m>p</m>-series (<m>p = \frac{1}{2}</m>).</li>
+        <li><m>x = \frac{2}{3}</m>: <m>3^n\left(-\frac{1}{3}\right)^n = (-1)^n</m>, giving <m>\sum \frac{(-1)^n}{\sqrt{n}}</m>, which converges by the Alternating Series Test.</li>
+      </ul></p>
+      <p>The <alert>interval of convergence is <m>\left[\frac{2}{3}, \frac{4}{3}\right)</m></alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #1b -->
+  <exercise xml:id="ps2-interval-n-to-n">
+    <statement>
+      <p>
+        Find the radius of convergence and the interval of convergence for the power series.
+        <md><mrow>\sum_{n=1}^{\infty} \frac{n^n (x - 4)^n}{5^n}</mrow></md>
+      </p>
+    </statement>
+    <solution>
+      <p>The terms are <m>n</m>th powers, so use the Root Test:</p>
+      <md><mrow>\lim_{n \to \infty} \sqrt[n]{\left| \frac{n^n (x - 4)^n}{5^n} \right|} = \lim_{n \to \infty} \frac{n\,|x - 4|}{5} = \begin{cases} 0, &amp; x = 4 \\ \infty, &amp; x \ne 4 \end{cases}</mrow></md>
+      <p>The series converges only at <m>x = 4</m>. The <alert>radius of convergence is <m>R = 0</m></alert>, and the <alert>interval of convergence is the single point <m>\{4\}</m></alert>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #2 -->
+  <exercise xml:id="ps2-differentiate">
+    <task>
+      <statement>
+        <p>Find a power series representation for <m>f(x) = \dfrac{x}{1 + x}</m> and determine the radius of convergence. Simplify your answer.</p>
+      </statement>
+      <solution>
+        <p>Use <m>\frac{1}{1 - u} = \sum u^n</m> with <m>u = -x</m>, then multiply by <m>x</m>:</p>
+        <md>
+          <mrow>\frac{x}{1 + x} &amp;= x\sum_{n=0}^{\infty} (-x)^n = \sum_{n=0}^{\infty} (-1)^n x^{n+1} = x - x^2 + x^3 - \cdots</mrow>
+        </md>
+        <p>This is valid for <m>|-x| \lt 1</m>, so <m>R = 1</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Use differentiation of a power series and your answer from part (a) to find a power series representation for <m>g(x) = \dfrac{1}{(1 + x)^2}</m>.</p>
+      </statement>
+      <solution>
+        <p>By the quotient rule, <m>\dfrac{d}{dx}\left( \dfrac{x}{1 + x} \right) = \dfrac{(1 + x) - x}{(1 + x)^2} = \dfrac{1}{(1 + x)^2}</m>. Differentiate the series term by term:</p>
+        <md>
+          <mrow>\frac{1}{(1 + x)^2} &amp;= \sum_{n=0}^{\infty} (-1)^n (n + 1)\,x^n = 1 - 2x + 3x^2 - 4x^3 + \cdots, \qquad R = 1</mrow>
+        </md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #3 -->
+  <exercise xml:id="ps2-integrate-ln">
+    <task>
+      <statement>
+        <p>Find a power series representation for <m>f(x) = \dfrac{1}{3 + x}</m> and determine the radius of convergence. Simplify your answer.</p>
+      </statement>
+      <solution>
+        <p>Factor out <m>3</m> to get the form <m>\frac{1}{1 - u}</m>:</p>
+        <md>
+          <mrow>\frac{1}{3 + x} &amp;= \frac{1}{3}\cdot\frac{1}{1 - \left(-\frac{x}{3}\right)} = \frac{1}{3}\sum_{n=0}^{\infty} \left( -\frac{x}{3} \right)^n = \sum_{n=0}^{\infty} \frac{(-1)^n x^n}{3^{n+1}}</mrow>
+        </md>
+        <p>This is valid for <m>\left| \frac{x}{3} \right| \lt 1</m>, so <m>R = 3</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Use integration of a power series and your answer from part (a) to find a power series representation for <m>g(x) = \ln(3 + x)</m>. Remember to find <m>C</m>.</p>
+      </statement>
+      <solution>
+        <p>Since <m>\int \frac{1}{3 + x}\dx = \ln(3 + x)</m> (for <m>x \gt -3</m>), integrate term by term:</p>
+        <md><mrow>\ln(3 + x) = C + \sum_{n=0}^{\infty} \frac{(-1)^n x^{n+1}}{(n + 1)\,3^{n+1}}</mrow></md>
+        <p>At <m>x = 0</m> every term of the sum is <m>0</m>, so <m>C = \ln 3</m>:</p>
+        <md><mrow>\ln(3 + x) = \ln 3 + \sum_{n=0}^{\infty} \frac{(-1)^n x^{n+1}}{(n + 1)\,3^{n+1}} = \ln 3 + \frac{x}{3} - \frac{x^2}{18} + \cdots, \qquad R = 3</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #4 -->
+  <exercise xml:id="ps2-match-maclaurin">
+    <statement>
+      <p>
+        Match each function with its Maclaurin series: <m>e^x</m>, <m>\sin x</m>, <m>\cos x</m>, <m>\tan^{-1} x</m>.
+        <ol marker="A.">
+          <li><m>\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{2n + 1}</m></li>
+          <li><m>\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n + 1)!}</m></li>
+          <li><m>\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{n!}</m></li>
+          <li><m>\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!}</m></li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p><ul>
+        <li><m>e^x</m>: <alert>C</alert>. All powers, no alternating sign.</li>
+        <li><m>\sin x</m>: <alert>B</alert>. Odd powers over odd factorials.</li>
+        <li><m>\cos x</m>: <alert>D</alert>. Even powers over even factorials.</li>
+        <li><m>\tan^{-1} x</m>: <alert>A</alert>. Odd powers over odd numbers, with no factorials.</li>
+      </ul></p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #5 -->
+  <exercise xml:id="ps2-taylor-reciprocal">
+    <statement>
+      <p>
+        Fill in the table below, then use it to find the third-degree Taylor polynomial <m>T_3(x)</m>
+        for the function <m>f(x) = \dfrac{1}{x}</m> at <m>a = 2</m>. Simplify the values in the last column.
+      </p>
+      <tabular halign="center" top="minor" left="minor" right="minor" bottom="minor">
+        <col width="10%"/>
+        <col width="35%"/>
+        <col width="35%"/>
+        <row header="yes" bottom="minor">
+          <cell><m>n</m></cell>
+          <cell><m>f^{(n)}(x)</m></cell>
+          <cell><m>f^{(n)}(2)</m></cell>
+        </row>
+        <row bottom="minor"><cell>0</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>1</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>2</cell><cell/><cell/></row>
+        <row bottom="minor"><cell>3</cell><cell/><cell/></row>
+      </tabular>
+    </statement>
+    <solution>
+      <tabular halign="center" top="minor" left="minor" right="minor" bottom="minor">
+        <row header="yes" bottom="minor">
+          <cell><m>n</m></cell>
+          <cell><m>f^{(n)}(x)</m></cell>
+          <cell><m>f^{(n)}(2)</m></cell>
+        </row>
+        <row bottom="minor"><cell>0</cell><cell><m>x^{-1}</m></cell><cell><m>\tfrac{1}{2}</m></cell></row>
+        <row bottom="minor"><cell>1</cell><cell><m>-x^{-2}</m></cell><cell><m>-\tfrac{1}{4}</m></cell></row>
+        <row bottom="minor"><cell>2</cell><cell><m>2x^{-3}</m></cell><cell><m>\tfrac{1}{4}</m></cell></row>
+        <row bottom="minor"><cell>3</cell><cell><m>-6x^{-4}</m></cell><cell><m>-\tfrac{3}{8}</m></cell></row>
+      </tabular>
+      <p>Use <m>T_3(x) = \displaystyle\sum_{n=0}^{3} \frac{f^{(n)}(2)}{n!}(x - 2)^n</m>:</p>
+      <md>
+        <mrow>T_3(x) &amp;= \frac{1}{2} - \frac{1}{4}(x - 2) + \frac{1/4}{2!}(x - 2)^2 - \frac{3/8}{3!}(x - 2)^3</mrow>
+        <mrow>&amp;= \frac{1}{2} - \frac{1}{4}(x - 2) + \frac{1}{8}(x - 2)^2 - \frac{1}{16}(x - 2)^3</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+</section>

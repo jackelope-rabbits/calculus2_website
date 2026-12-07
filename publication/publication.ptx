@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publication>
+  <!-- Include parts of the source marked component="web" (the random-problem link). -->
+  <source>
+    <version include="web" />
+  </source>
+  <common>
+    <!-- One page per topic section -->
+    <chunking level="1" />
+    <tableofcontents level="1" />
+    <!-- Statements and hints shown; solutions are collapsible -->
+    <exercise-inline statement="yes" hint="yes" answer="yes" solution="yes" />
+  </common>
+  <html>
+    <!-- Show problem statements in full; solutions stay collapsible -->
+    <knowl exercise-inline="no" />
+  </html>
+</publication>

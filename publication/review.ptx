@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Used only for the print/PDF target: shows each solution right after its problem. -->
+<publication>
+  <!-- Leave out web-only parts (component="web"), such as the random-problem links. -->
+  <source>
+    <version include="print" />
+  </source>
+  <common>
+    <exercise-inline statement="yes" hint="yes" answer="yes" solution="yes" />
+  </common>
+</publication>

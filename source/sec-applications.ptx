@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-applications">
+  <title>Applications of Integration</title>
+
+  <!-- Web version only: link to the random-problem page with this topic selected. -->
+  <introduction component="web">
+    <p><url href="external/practice/index.html?topic=sec-applications" visual="external/practice/index.html?topic=sec-applications">Practice with a random problem from this topic</url>.</p>
+  </introduction>
+
+  <!-- Source: Exam 2, #1 -->
+  <exercise xml:id="app-area-sine">
+    <introduction>
+      <p>
+        Consider the region bounded by the curves <m>y = 2\sin x</m>, <m>y = 1</m>, <m>x = 0</m>, and <m>x = \pi/2</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          On the interval <m>0 \le x \le \pi/2</m>, the curves <m>y = 2\sin x</m> and <m>y = 1</m> intersect once.
+          Find this point of intersection.
+        </p>
+      </statement>
+      <solution>
+        <p>Set <m>2\sin x = 1</m>, so <m>\sin x = \frac{1}{2}</m>. On <m>[0, \pi/2]</m> this gives <m>x = \frac{\pi}{6}</m>. The point of intersection is <m>\left(\frac{\pi}{6}, 1\right)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Sketch and shade the region, and draw the representative rectangle(s).
+          Set up the integral(s) for the area of the region. Do not integrate.
+        </p>
+      </statement>
+      <solution>
+        <p>The curves cross at <m>x = \pi/6</m>, so the region has two pieces and the top curve changes:</p>
+        <p><ul>
+          <li>On <m>[0, \pi/6]</m>, the line <m>y = 1</m> is on top of <m>y = 2\sin x</m>.</li>
+          <li>On <m>[\pi/6, \pi/2]</m>, the curve <m>y = 2\sin x</m> is on top of <m>y = 1</m>.</li>
+        </ul></p>
+        <p>Using vertical rectangles (top minus bottom) in each piece:</p>
+        <md><mrow>A = \int_0^{\pi/6} (1 - 2\sin x)\dx + \int_{\pi/6}^{\pi/2} (2\sin x - 1)\dx</mrow></md>
+        <p>(For reference, this evaluates to <m>2\sqrt{3} - 2 - \frac{\pi}{6} \approx 0.94</m>.)</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2, #2 -->
+  <exercise xml:id="app-area-cube-root">
+    <introduction>
+      <p>
+        Consider the region bounded by the curves <m>y = \sqrt[3]{x}</m>, <m>y = 2</m>, and <m>x = 0</m>, shown below.
+      </p>
+      <image source="images/region-cuberoot.png" width="40%">
+        <shortdescription>The shaded region between the y-axis, the line y = 2, and the curve y equals the cube root of x, for x from 0 to 8.</shortdescription>
+      </image>
+    </introduction>
+    <task>
+      <statement>
+        <p>Set up an integral using a vertical representative rectangle that gives the area of the region. Do not integrate.</p>
+      </statement>
+      <solution>
+        <p>The curve <m>y = \sqrt[3]{x}</m> meets <m>y = 2</m> at <m>x = 8</m>. A vertical rectangle runs from the curve (bottom) up to <m>y = 2</m> (top), for <m>0 \le x \le 8</m>:</p>
+        <md><mrow>A = \int_0^8 \left( 2 - \sqrt[3]{x} \right) dx</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Set up an integral using a horizontal representative rectangle that gives the area of the region. Do not integrate.</p>
+      </statement>
+      <solution>
+        <p>Solve for <m>x</m>: <m>x = y^3</m>. A horizontal rectangle runs from <m>x = 0</m> (left) to <m>x = y^3</m> (right), for <m>0 \le y \le 2</m>:</p>
+        <md><mrow>A = \int_0^2 y^3\,dy</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Find the area of the region by evaluating your integral from either part (a) or part (b).</p>
+      </statement>
+      <solution>
+        <p>Using the horizontal setup:</p>
+        <md><mrow>A = \int_0^2 y^3\,dy = \left[ \frac{y^4}{4} \right]_0^2 = 4</mrow></md>
+        <p>(The vertical setup gives the same result: <m>\left[ 2x - \frac{3}{4}x^{4/3} \right]_0^8 = 16 - 12 = 4</m>.)</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2, #3 -->
+  <exercise xml:id="app-volume-sqrt">
+    <introduction>
+      <p>
+        Use the region bounded by the curves <m>y = \sqrt{x}</m>, <m>y = 0</m>, and <m>x = 4</m> to find the following volumes.
+        For each one, make a sketch showing the representative rectangle and an arrow showing the rotation.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>Rotate the region about the line <m>x = -1</m>. Set up the integral for the volume using the disk/washer method. Do not integrate.</p>
+      </statement>
+      <solution>
+        <p>The axis <m>x = -1</m> is vertical, so washers need horizontal rectangles, <m>0 \le y \le 2</m>. At height <m>y</m> the region runs from <m>x = y^2</m> to <m>x = 4</m>. Measured from the axis <m>x = -1</m>:</p>
+        <p><ul>
+          <li>outer radius <m>R(y) = 4 - (-1) = 5</m></li>
+          <li>inner radius <m>r(y) = y^2 - (-1) = y^2 + 1</m></li>
+        </ul></p>
+        <md><mrow>V = \pi\int_0^2 \left[ 5^2 - (y^2 + 1)^2 \right] dy</mrow></md>
+        <p>(This evaluates to <m>\frac{544\pi}{15}</m>.)</p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>Rotate the region about the line <m>x = -1</m>. Set up the integral for the volume using the shell method. Do not integrate.</p>
+      </statement>
+      <solution>
+        <p>Shells about a vertical axis use vertical rectangles, <m>0 \le x \le 4</m>:</p>
+        <p><ul>
+          <li>radius: distance from <m>x</m> to the axis <m>x = -1</m>, which is <m>x + 1</m></li>
+          <li>height: <m>\sqrt{x} - 0 = \sqrt{x}</m></li>
+        </ul></p>
+        <md><mrow>V = 2\pi\int_0^4 (x + 1)\sqrt{x}\dx</mrow></md>
+        <p>(This also evaluates to <m>\frac{544\pi}{15}</m>, matching part (a).)</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2, #4 -->
+  <exercise xml:id="app-volume-two-regions">
+    <introduction>
+      <p>
+        The box bounded by <m>y = 0</m>, <m>y = 2\pi</m>, <m>x = 0</m>, and <m>x = \pi</m> is split into two regions,
+        <m>R_1</m> and <m>R_2</m>, by the curve <m>y = 2x + \sin x</m>, as shown below.
+        Set up the integral for the volume of the solid created by rotating the indicated region about the given axis. Do not integrate.
+      </p>
+      <image source="images/regions-r1-r2" width="35%">
+        <shortdescription>A box from x = 0 to pi and y = 0 to 2 pi, split by an increasing curve from the origin to the corner (pi, 2 pi). R1 is the upper-left region above the curve; R2 is the lower-right region below it.</shortdescription>
+      </image>
+    </introduction>
+    <task>
+      <statement><p><m>R_1</m> about the <m>x</m>-axis.</p></statement>
+      <solution>
+        <p>Use washers with vertical rectangles, <m>0 \le x \le \pi</m>. Region <m>R_1</m> lies between the curve (bottom) and the line <m>y = 2\pi</m> (top). Rotating about the <m>x</m>-axis:</p>
+        <p><ul>
+          <li>outer radius <m>R(x) = 2\pi</m></li>
+          <li>inner radius <m>r(x) = 2x + \sin x</m></li>
+        </ul></p>
+        <md><mrow>V = \pi\int_0^\pi \left[ (2\pi)^2 - (2x + \sin x)^2 \right] dx</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p><m>R_2</m> about the <m>y</m>-axis.</p></statement>
+      <solution>
+        <p>Region <m>R_2</m> lies between <m>y = 0</m> and the curve. The curve cannot easily be solved for <m>x</m>, so use shells with vertical rectangles, <m>0 \le x \le \pi</m>:</p>
+        <p><ul>
+          <li>radius <m>x</m> (distance to the <m>y</m>-axis)</li>
+          <li>height <m>2x + \sin x</m></li>
+        </ul></p>
+        <md><mrow>V = 2\pi\int_0^\pi x(2x + \sin x)\dx</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2, #5 -->
+  <exercise xml:id="app-average-value">
+    <statement>
+      <p>
+        Find the average value of the function <m>f(x) = x^2 \ln x</m> over the interval <m>[1, 3]</m>.
+        Simplify your answer.
+      </p>
+    </statement>
+    <solution>
+      <md><mrow>f_{\text{ave}} = \frac{1}{3 - 1}\int_1^3 x^2\ln x\dx</mrow></md>
+      <p>Integrate by parts with <m>u = \ln x</m>, <m>dv = x^2\dx</m>, so <m>du = \frac{1}{x}\dx</m> and <m>v = \frac{x^3}{3}</m>:</p>
+      <md>
+        <mrow>\int x^2\ln x\dx &amp;= \frac{x^3}{3}\ln x - \int \frac{x^2}{3}\dx = \frac{x^3}{3}\ln x - \frac{x^3}{9}</mrow>
+        <mrow>\int_1^3 x^2\ln x\dx &amp;= \left( 9\ln 3 - 3 \right) - \left( 0 - \frac{1}{9} \right) = 9\ln 3 - \frac{26}{9}</mrow>
+      </md>
+      <md><mrow>f_{\text{ave}} = \frac{1}{2}\left( 9\ln 3 - \frac{26}{9} \right) = \frac{9}{2}\ln 3 - \frac{13}{9} \approx 3.50</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2, #6 -->
+  <exercise xml:id="app-arc-length">
+    <statement>
+      <p>
+        Find the arc length of the curve <m>y = \ln(\cos x)</m> from <m>x = 0</m> to <m>x = \pi/4</m>.
+        Simplify your answer.
+      </p>
+    </statement>
+    <solution>
+      <p>Here <m>\dfrac{dy}{dx} = \dfrac{-\sin x}{\cos x} = -\tan x</m>, so <m>1 + \left(\dfrac{dy}{dx}\right)^2 = 1 + \tan^2 x = \sec^2 x</m>. On <m>[0, \pi/4]</m>, <m>\sec x \gt 0</m>.</p>
+      <md>
+        <mrow>L &amp;= \int_0^{\pi/4} \sqrt{\sec^2 x}\dx = \int_0^{\pi/4} \sec x\dx = \Big[ \ln|\sec x + \tan x| \Big]_0^{\pi/4}</mrow>
+        <mrow>&amp;= \ln\left(\sqrt{2} + 1\right) - \ln(1 + 0) = \ln\left(\sqrt{2} + 1\right) \approx 0.881</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2, #7 -->
+  <exercise xml:id="app-work-cable1">
+    <statement>
+      <p>
+        Suppose that a cable weighs 50 lbs and is 100 feet long. Caculate the work required to lift a 300 lbs stone vertically the full 100 feet.
+      </p>
+    </statement>
+    <solution>
+      <p>We can calculate the work to move the stone and the cable separately. Let <m>W_S</m> be the work to move the stone 100 ft vertically. Then
+      <md>W_S=(\text{force})(distance)=(300 \text{lbs})(100 ft) = 30,000 \text{ft-lbs}</md>
+      </p>
+      <p> Let <m>W_C</m> be the work to lift the cable to the top.
+      The work to lift a small segment of length <m>dx</m> up a distance <m>x</m> is <md>dW_C=(\text{force})(\text{distance}) = [(\text{length})(\text{density})](\text{distance}) = [(dx)(50/100)](x).</md>
+      Then <m>\displaystyle \int_0^{100} dW_C =\int_0^{100} \frac{1}{2}xdx = \frac{x^2}{4}|_0^{100} = 10,000/2 \text{ft-lbs}=5000 \text{ft-lbs}.</m>
+
+      Finally, the total work is given by <m>W=W_S+W_C = 30,000+5,000=35,000 \text{ft-lbs}</m>
+      </p>
+      </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #1 -->
+  <exercise xml:id="app2-area-cubic">
+    <statement>
+      <p>
+        Consider the region bounded by the curves <m>y = x^3</m> and <m>y = x</m>.
+        Sketch and shade the region, making sure to find all points of intersection.
+        Set up the integral(s) for the area of the region. Do not integrate.
+      </p>
+    </statement>
+    <solution>
+      <p>Set <m>x^3 = x</m>: <m>x(x - 1)(x + 1) = 0</m>, so the curves meet at <m>x = -1, 0, 1</m>. The region has two pieces, and the top curve changes:</p>
+      <p><ul>
+        <li>On <m>[-1, 0]</m>, <m>x^3 \ge x</m> (for example, at <m>x = -\frac{1}{2}</m>: <m>-\frac{1}{8} \gt -\frac{1}{2}</m>).</li>
+        <li>On <m>[0, 1]</m>, <m>x \ge x^3</m>.</li>
+      </ul></p>
+      <md><mrow>A = \int_{-1}^{0} (x^3 - x)\dx + \int_{0}^{1} (x - x^3)\dx</mrow></md>
+      <p>(By symmetry this is <m>2\int_0^1 (x - x^3)\dx = \frac{1}{2}</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #2 -->
+  <exercise xml:id="app2-area-find-c">
+    <statement>
+      <p>
+        Find the value of <m>c</m> such that the area bounded by <m>y = c</m> and <m>y = \cos x</m> on the interval
+        <m>0 \le x \le \frac{\pi}{2}</m> is equal to the area bounded by <m>y = \cos x</m> and the <m>x</m>-axis on the same interval.
+        In other words, find the value of <m>c</m> such that area <m>A_1</m> is equal to area <m>A_2</m>.
+      </p>
+      <image source="images/area-cos-c" width="45%">
+        <shortdescription>The curve y = cos x from x = 0 to pi/2 inside a rectangle of height c. The region under the curve is A1; the region between the curve and the line y = c is A2.</shortdescription>
+      </image>
+    </statement>
+    <solution>
+      <p>The area under the curve is</p>
+      <md><mrow>A_1 = \int_0^{\pi/2} \cos x\dx = \Big[ \sin x \Big]_0^{\pi/2} = 1</mrow></md>
+      <p>The area between <m>y = c</m> (top) and <m>y = \cos x</m> (bottom) is</p>
+      <md><mrow>A_2 = \int_0^{\pi/2} (c - \cos x)\dx = \frac{\pi c}{2} - 1</mrow></md>
+      <p>Set <m>A_2 = A_1</m>:</p>
+      <md><mrow>\frac{\pi c}{2} - 1 = 1 \quad\Longrightarrow\quad c = \frac{4}{\pi} \approx 1.27</mrow></md>
+      <p>(Check: the rectangle has area <m>\frac{\pi}{2}\cdot\frac{4}{\pi} = 2</m>, split equally into two areas of <m>1</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #3 -->
+  <exercise xml:id="app2-volume-sqrt-line">
+    <introduction>
+      <p>
+        Use the region bounded by the curves <m>y = \sqrt{x} + 2</m>, <m>y = -x + 2</m>, and <m>x = 2</m> to find the following volumes.
+        For each one, make a sketch showing the representative rectangle and an arrow showing the rotation.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Explain why a vertical rectangle is best for this region. Use a vertical rectangle for parts (b) and (c).</p></statement>
+      <solution>
+        <p>The curves meet at <m>(0, 2)</m>. For <m>0 \le x \le 2</m>, the top boundary is always <m>y = \sqrt{x} + 2</m> and the bottom is always <m>y = -x + 2</m>, so one vertical rectangle works across the whole region. A horizontal rectangle would need different left boundaries above and below <m>y = 2</m>, so it would take two integrals.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Rotate the region about the <m>x</m>-axis. Set up the integral for the volume. Do not integrate.</p></statement>
+      <solution>
+        <p>Vertical rectangles perpendicular to the <m>x</m>-axis give washers, with outer radius <m>R(x) = \sqrt{x} + 2</m> and inner radius <m>r(x) = 2 - x</m>:</p>
+        <md><mrow>V = \pi\int_0^2 \left[ \left(\sqrt{x} + 2\right)^2 - (2 - x)^2 \right] dx</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Rotate the region about the <m>y</m>-axis. Set up the integral for the volume. Do not integrate.</p></statement>
+      <solution>
+        <p>Vertical rectangles parallel to the <m>y</m>-axis give shells, with radius <m>x</m> and height <m>(\sqrt{x} + 2) - (2 - x) = \sqrt{x} + x</m>:</p>
+        <md><mrow>V = 2\pi\int_0^2 x\left(\sqrt{x} + x\right) dx</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>How would your integral in part (c) change if the region were rotated about <m>x = -1</m>?</p></statement>
+      <solution>
+        <p>Only the radius changes: the distance from <m>x</m> to the line <m>x = -1</m> is <m>x + 1</m>. The height stays the same.</p>
+        <md><mrow>V = 2\pi\int_0^2 (x + 1)\left(\sqrt{x} + x\right) dx</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #4 -->
+  <exercise xml:id="app2-volume-ln">
+    <statement>
+      <p>
+        Use the region bounded by <m>y = \ln x</m>, <m>y = 2</m>, the <m>x</m>-axis, and the <m>y</m>-axis.
+        Rotate the region about the <m>y</m>-axis, using the method that requires only one integral.
+        Make a sketch showing the representative rectangle and an arrow showing the rotation.
+        Set up the integral for the volume. Do not integrate.
+      </p>
+    </statement>
+    <solution>
+      <p>The region lies to the left of the curve <m>x = e^y</m> (solving <m>y = \ln x</m> for <m>x</m>), between <m>y = 0</m> and <m>y = 2</m>. A horizontal rectangle at height <m>y</m> runs from <m>x = 0</m> to <m>x = e^y</m>. Rotating it about the <m>y</m>-axis gives a disk of radius <m>e^y</m>:</p>
+      <md><mrow>V = \pi\int_0^2 \left(e^y\right)^2 dy = \pi\int_0^2 e^{2y}\,dy</mrow></md>
+      <p>(Shells would need two integrals, because the top of a vertical rectangle is <m>y = 2</m> but its bottom changes at <m>x = 1</m>, from the <m>x</m>-axis to <m>y = \ln x</m>. Both methods give <m>\frac{\pi}{2}(e^4 - 1)</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #5 -->
+  <exercise xml:id="app2-average-value">
+    <statement>
+      <p>
+        Find the average value of the function <m>f(x) = x^2 e^x</m> over the interval <m>[0, 2]</m>.
+        Simplify your answer.
+      </p>
+    </statement>
+    <solution>
+      <md><mrow>f_{\text{ave}} = \frac{1}{2 - 0}\int_0^2 x^2 e^x\dx</mrow></md>
+      <p>Integrate by parts twice (tabular method): <m>\int x^2 e^x\dx = e^x(x^2 - 2x + 2) + C</m>. Then</p>
+      <md>
+        <mrow>\int_0^2 x^2 e^x\dx &amp;= e^2(4 - 4 + 2) - e^0(0 - 0 + 2) = 2e^2 - 2</mrow>
+        <mrow>f_{\text{ave}} &amp;= \frac{2e^2 - 2}{2} = e^2 - 1 \approx 6.39</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #6 -->
+  <exercise xml:id="app2-arc-length">
+    <statement>
+      <p>Find the arc length of the curve <m>y = \frac{2}{3}\left(x^2 + 1\right)^{3/2}</m> from <m>x = 0</m> to <m>x = 2</m>.</p>
+    </statement>
+    <solution>
+      <p>By the chain rule, <m>\dfrac{dy}{dx} = \dfrac{2}{3}\cdot\dfrac{3}{2}\left(x^2 + 1\right)^{1/2}\cdot 2x = 2x\sqrt{x^2 + 1}</m>. Then</p>
+      <md><mrow>1 + \left(\frac{dy}{dx}\right)^2 = 1 + 4x^2(x^2 + 1) = 4x^4 + 4x^2 + 1 = \left(2x^2 + 1\right)^2</mrow></md>
+      <p>The expression under the root is a perfect square, so</p>
+      <md><mrow>L = \int_0^2 \left(2x^2 + 1\right) dx = \left[ \frac{2x^3}{3} + x \right]_0^2 = \frac{16}{3} + 2 = \frac{22}{3}</mrow></md>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 2 (set 2), #7 -->
+  <exercise xml:id="app2-work-spring">
+    <statement>
+      <p>
+        A spring has a natural length of 3 ft. A force of 20 lb holds the spring stretched to a length of 8 ft.
+        Find the work done in stretching the spring from a length of 6 ft to a length of 10 ft.
+      </p>
+    </statement>
+    <solution>
+      <p>Hooke's Law uses the distance <m>x</m> <em>beyond natural length</em>. A length of 8 ft is <m>x = 5</m>, so <m>20 = 5k</m> and <m>k = 4</m> lb/ft.</p>
+      <p>Lengths 6 ft and 10 ft correspond to <m>x = 3</m> and <m>x = 7</m>:</p>
+      <md><mrow>W = \int_3^7 4x\dx = \Big[ 2x^2 \Big]_3^7 = 98 - 18 = 80 \text{ ft-lb}</mrow></md>
+    </solution>
+  </exercise>
+  <!-- Paste these two exercises into source/sec-applications.ptx, just before the closing </section>. -->
+
+  <!-- Source: course notes, centroid example -->
+  <exercise xml:id="app-centroid-parabola-line">
+    <statement>
+      <p>
+        Find the center of mass of the region bounded by the graphs of <m>f(x) = 4 - x^2</m> and <m>g(x) = x + 2</m>. Assume <m> \rho=1</m> so we are really calculating the centroid.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Set <m>4 - x^2 = x + 2</m>: <m>x^2 + x - 2 = (x + 2)(x - 1) = 0</m>, so the graphs meet at <m>x = -2</m> and <m>x = 1</m>.
+        On <m>[-2, 1]</m> the parabola <m>f(x) = 4 - x^2</m> is on top and the line <m>g(x) = x + 2</m> is on the bottom.
+      </p>
+      <p><em>Area.</em></p>
+      <md>
+        <mrow>A = \int_{-2}^{1} \big[ f(x) - g(x) \big]\dx = \int_{-2}^{1} \left( 2 - x - x^2 \right) dx = \left[ 2x - \frac{x^2}{2} - \frac{x^3}{3} \right]_{-2}^{1} = \frac{9}{2}</mrow>
+      </md>
+      <p><em><m>x</m>-coordinate.</em> Use <m>\bar{x} = \frac{1}{A}\int_a^b x\big[ f(x) - g(x) \big]\dx</m>:</p>
+      <md>
+        <mrow>\bar{x} &amp;= \frac{2}{9}\int_{-2}^{1} x\big[ (4 - x^2) - (x + 2) \big]\dx = \frac{2}{9}\int_{-2}^{1} \left( -x^3 - x^2 + 2x \right) dx</mrow>
+        <mrow>&amp;= \frac{2}{9}\left[ -\frac{1}{4}x^4 - \frac{1}{3}x^3 + x^2 \right]_{-2}^{1} = \frac{2}{9}\left( \frac{5}{12} - \frac{8}{3} \right) = \frac{2}{9}\cdot\left( -\frac{9}{4} \right) = -\frac{1}{2}</mrow>
+      </md>
+      <p><em><m>y</m>-coordinate.</em> Use <m>\bar{y} = \frac{1}{A}\int_a^b \frac{1}{2}\Big( \big[f(x)\big]^2 - \big[g(x)\big]^2 \Big)\dx</m>. First expand:</p>
+      <md>
+        <mrow>(4 - x^2)^2 - (x + 2)^2 = \left( 16 - 8x^2 + x^4 \right) - \left( x^2 + 4x + 4 \right) = x^4 - 9x^2 - 4x + 12</mrow>
+      </md>
+      <md>
+        <mrow>\bar{y} &amp;= \frac{2}{9}\cdot\frac{1}{2}\int_{-2}^{1} \left( x^4 - 9x^2 - 4x + 12 \right) dx = \frac{1}{9}\left[ \frac{1}{5}x^5 - 3x^3 - 2x^2 + 12x \right]_{-2}^{1}</mrow>
+        <mrow>&amp;= \frac{1}{9}\left( \frac{36}{5} + \frac{72}{5} \right) = \frac{1}{9}\cdot\frac{108}{5} = \frac{12}{5}</mrow>
+      </md>
+      <p>The centroid of the region is <m>(\bar{x}, \bar{y}) = \left( -\frac{1}{2}, \frac{12}{5} \right)</m>.</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: course notes, pumping example  -->
+  <exercise xml:id="app-work-pump-tank">
+    <statement>
+      <p>
+        A cylindrical water tank 4 m high with a radius of 2 m is buried so that the top of the tank is 1 m below ground level.
+        How much work is done in pumping a full tank of water up to ground level?
+        Use the fact that the density of water is <m>1000 \text{ kg/m}^3</m> and <m>g = 9.8 \text{ m/s}^2</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Measure <m>x</m> upward from the bottom of the tank, so the tank fills <m>0 \le x \le 4</m> and ground level is at <m>x = 5</m>.
+        Cut the water into thin horizontal slices of thickness <m>dx</m>. A slice at height <m>x</m> must be lifted a distance <m>5 - x</m>.
+      </p>
+      <p>The work to lift one slice is its weight times the distance it moves:</p>
+      <md>
+        <mrow>dW &amp;= (\text{weight})(\text{distance}) = (\text{volume})(\text{density})\,g\,(5 - x)</mrow>
+        <mrow>&amp;= \left( \pi (2)^2\dx \right)(1000)(9.8)(5 - x) = 39{,}200\pi\,(5 - x)\dx</mrow>
+      </md>
+      <p>Add up the slices from the bottom of the tank (<m>x = 0</m>) to the top of the water (<m>x = 4</m>):</p>
+      <md>
+        <mrow>W &amp;= \int_0^4 39{,}200\pi\,(5 - x)\dx = 39{,}200\pi\left[ 5x - \frac{x^2}{2} \right]_0^4</mrow>
+        <mrow>&amp;= 39{,}200\pi\,(20 - 8) = 470{,}400\pi \approx 1{,}477{,}805 \text{ J}</mrow>
+      </md>
+      <p>So about <m>1.48 \times 10^6</m> J of work is needed.</p>
+    </solution>
+  </exercise>
+
+</section>

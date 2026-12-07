@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project ptx-version="2">
+  <targets>
+    <target name="web" format="html" />
+    <!-- Local preview only (no network to Runestone): -->
+    <target name="preview" format="html" output-dir="preview">
+      <stringparams debug.rs.dev="yes" />
+    </target>
+    <target name="print" format="pdf" publication="review.ptx" output-filename="calc2-problems-with-solutions.pdf" />
+  </targets>
+</project>

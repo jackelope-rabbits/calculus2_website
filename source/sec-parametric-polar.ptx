@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-parametric-polar">
+  <title>Parametric Equations and Polar Coordinates</title>
+
+  <!-- Web version only: link to the random-problem page with this topic selected. -->
+  <introduction component="web">
+    <p><url href="external/practice/index.html?topic=sec-parametric-polar" visual="external/practice/index.html?topic=sec-parametric-polar">Practice with a random problem from this topic</url>.</p>
+  </introduction>
+
+  <!-- Source: Exam 4, #7 -->
+  <exercise xml:id="pol-cartesian-to-polar">
+    <statement>
+      <p>Convert the Cartesian point <m>(-2, 2)</m> to polar coordinates.</p>
+    </statement>
+    <solution>
+      <p><m>r = \sqrt{(-2)^2 + 2^2} = \sqrt{8} = 2\sqrt{2}</m>. The point is in Quadrant II with <m>\tan\theta = \frac{2}{-2} = -1</m>, so <m>\theta = \frac{3\pi}{4}</m>.</p>
+      <md><mrow>(r, \theta) = \left( 2\sqrt{2}, \frac{3\pi}{4} \right)</mrow></md>
+      <p>(Other correct answers include <m>\left(-2\sqrt{2}, -\frac{\pi}{4}\right)</m> and <m>\left(2\sqrt{2}, -\frac{5\pi}{4}\right)</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4, #8 -->
+  <exercise xml:id="pol-polar-point">
+    <introduction>
+      <p>Consider the polar point <m>\left(4, -\frac{\pi}{6}\right)</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Plot the polar point.</p></statement>
+      <solution>
+        <p>The angle <m>-\frac{\pi}{6}</m> means rotating <m>30^\circ</m> clockwise from the positive <m>x</m>-axis. Go out <m>4</m> units along that ray. The point is in Quadrant IV.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Convert the polar point to Cartesian coordinates.</p></statement>
+      <solution>
+        <md>
+          <mrow>x &amp;= r\cos\theta = 4\cos\left(-\frac{\pi}{6}\right) = 4\cdot\frac{\sqrt{3}}{2} = 2\sqrt{3}</mrow>
+          <mrow>y &amp;= r\sin\theta = 4\sin\left(-\frac{\pi}{6}\right) = 4\cdot\left(-\frac{1}{2}\right) = -2</mrow>
+        </md>
+        <p>The Cartesian point is <m>\left(2\sqrt{3}, -2\right)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find polar coordinates <m>(r, \theta)</m> of the same point with <m>r \gt 0</m> and <m>0 \le \theta \lt 2\pi</m>.</p></statement>
+      <solution>
+        <p>Add <m>2\pi</m> to the angle: <m>-\frac{\pi}{6} + 2\pi = \frac{11\pi}{6}</m>. So <m>(r, \theta) = \left(4, \frac{11\pi}{6}\right)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find polar coordinates <m>(r, \theta)</m> of the same point with <m>r \lt 0</m> and <m>0 \le \theta \lt 2\pi</m>.</p></statement>
+      <solution>
+        <p>Negating <m>r</m> points in the opposite direction, so add <m>\pi</m> to the angle: <m>-\frac{\pi}{6} + \pi = \frac{5\pi}{6}</m>. So <m>(r, \theta) = \left(-4, \frac{5\pi}{6}\right)</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4, #9 -->
+  <exercise xml:id="pol-circle">
+    <introduction>
+      <p>Consider the polar equation <m>r = 3\cos\theta</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Convert the polar equation to Cartesian form.</p></statement>
+      <solution>
+        <p>Multiply both sides by <m>r</m>, then use <m>r^2 = x^2 + y^2</m> and <m>r\cos\theta = x</m>:</p>
+        <md>
+          <mrow>r^2 &amp;= 3r\cos\theta</mrow>
+          <mrow>x^2 + y^2 &amp;= 3x</mrow>
+          <mrow>x^2 - 3x + \tfrac{9}{4} + y^2 &amp;= \tfrac{9}{4}</mrow>
+          <mrow>\left(x - \tfrac{3}{2}\right)^2 + y^2 &amp;= \tfrac{9}{4}</mrow>
+        </md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the curve. Label at least one point on the graph.</p></statement>
+      <solution>
+        <p>The graph is a circle with center <m>\left(\frac{3}{2}, 0\right)</m> and radius <m>\frac{3}{2}</m>. It passes through the origin (at <m>\theta = \frac{\pi}{2}</m>) and through <m>(3, 0)</m> (at <m>\theta = 0</m>). It is traced once as <m>\theta</m> goes from <m>0</m> to <m>\pi</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Identify the shape.</p></statement>
+      <solution>
+        <p>A <alert>circle</alert>, with center <m>\left(\frac{3}{2}, 0\right)</m> and radius <m>\frac{3}{2}</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4, #10 -->
+  <exercise xml:id="pol-rose-cos">
+    <introduction>
+      <p>Consider the rose curve <m>r = 3\cos 2\theta</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>How many petals does the rose have?</p></statement>
+      <solution>
+        <p>For <m>r = a\cos(n\theta)</m> with <m>n</m> even, the rose has <m>2n</m> petals. Here <m>n = 2</m>, so there are <alert>4 petals</alert>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the rose curve. Label the polar coordinates of the tip of the first petal.</p></statement>
+      <solution>
+        <p>The petals have length <m>3</m> and point along the positive and negative <m>x</m>- and <m>y</m>-axes. The petal tips are where <m>|r| = 3</m>: <m>\cos 2\theta = \pm 1</m>, at <m>\theta = 0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}</m>. The first petal, starting at <m>\theta = 0</m>, has its tip at the polar point <m>(3, 0)</m>. It is traced for <m>-\frac{\pi}{4} \le \theta \le \frac{\pi}{4}</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4, #11 -->
+  <exercise xml:id="par-curve-1">
+    <introduction>
+      <p>Use the parametric equations <md>x = 1 - t^2, \quad y = t - 1, \quad -1 \le t \le 2</md> to answer all parts.</p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Sketch the curve. Indicate with an arrow the direction in which the curve is traced as <m>t</m> increases.
+          Label the initial point and the terminal point on the graph.
+        </p>
+      </statement>
+      <solution>
+        <p>Make a short table of values:</p>
+        <tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+          <row header="yes" bottom="minor"><cell><m>t</m></cell><cell><m>-1</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>2</m></cell></row>
+          <row><cell><m>x</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>0</m></cell><cell><m>-3</m></cell></row>
+          <row bottom="minor"><cell><m>y</m></cell><cell><m>-2</m></cell><cell><m>-1</m></cell><cell><m>0</m></cell><cell><m>1</m></cell></row>
+        </tabular>
+        <p>The curve is part of a parabola opening to the left. It starts at the <alert>initial point <m>(0, -2)</m></alert>, moves right and up to <m>(1, -1)</m>, then curves left and up to the <alert>terminal point <m>(-3, 1)</m></alert>. Since <m>y = t - 1</m> increases with <m>t</m>, the arrows point upward along the curve.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Eliminate the parameter to find a Cartesian equation of the curve.</p></statement>
+      <solution>
+        <p>From <m>y = t - 1</m>, <m>t = y + 1</m>. Substitute into <m>x</m>:</p>
+        <md><mrow>x = 1 - (y + 1)^2 = -y^2 - 2y, \qquad -2 \le y \le 1</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\dfrac{dx}{dt}</m> and <m>\dfrac{dy}{dt}</m>.</p></statement>
+      <solution>
+        <md><mrow>\frac{dx}{dt} = -2t, \qquad \frac{dy}{dt} = 1</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Set up the integral for the arc length of the curve. Do not integrate.</p></statement>
+      <solution>
+        <md><mrow>L = \int_{-1}^{2} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\dt = \int_{-1}^{2} \sqrt{4t^2 + 1}\dt</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\dfrac{dy}{dx}</m>.</p></statement>
+      <solution>
+        <md><mrow>\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{1}{-2t} = -\frac{1}{2t}</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find the point <m>(x, y)</m> where the curve has a vertical tangent.</p></statement>
+      <solution>
+        <p>A vertical tangent occurs where <m>\frac{dx}{dt} = 0</m> and <m>\frac{dy}{dt} \ne 0</m>. Here <m>-2t = 0</m> gives <m>t = 0</m>, and <m>\frac{dy}{dt} = 1 \ne 0</m>. The point is <m>(x, y) = (1, -1)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Write the equation of the tangent line when <m>t = 1/2</m>.</p></statement>
+      <solution>
+        <p>At <m>t = \frac{1}{2}</m>: <m>x = 1 - \frac{1}{4} = \frac{3}{4}</m> and <m>y = -\frac{1}{2}</m>. The slope is <m>m = -\frac{1}{2(1/2)} = -1</m>.</p>
+        <md><mrow>y + \frac{1}{2} = -1\left(x - \frac{3}{4}\right) \quad\Longrightarrow\quad y = -x + \frac{1}{4}</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #6 -->
+  <exercise xml:id="par2-exponential">
+    <introduction>
+      <p>Use the parametric equations <md><mrow>x = 1 - e^{-t}, \qquad y = e^{3t}</mrow></md> to answer all parts.</p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>\dfrac{dy}{dx}</m> and simplify.</p></statement>
+      <solution>
+        <md><mrow>\frac{dx}{dt} = e^{-t}, \qquad \frac{dy}{dt} = 3e^{3t}, \qquad \frac{dy}{dx} = \frac{3e^{3t}}{e^{-t}} = 3e^{4t}</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find an equation of the tangent line to the curve at the point corresponding to <m>t = 0</m>.</p></statement>
+      <solution>
+        <p>At <m>t = 0</m>: <m>x = 1 - 1 = 0</m>, <m>y = 1</m>, and the slope is <m>3e^0 = 3</m>.</p>
+        <md><mrow>y - 1 = 3(x - 0) \quad\Longrightarrow\quad y = 3x + 1</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\dfrac{d^2y}{dx^2}</m>.</p></statement>
+      <solution>
+        <p>Differentiate <m>\frac{dy}{dx}</m> with respect to <m>t</m>, then divide by <m>\frac{dx}{dt}</m>:</p>
+        <md><mrow>\frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(3e^{4t}\right)}{dx/dt} = \frac{12e^{4t}}{e^{-t}} = 12e^{5t}</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #7 -->
+  <exercise xml:id="par2-parabola">
+    <introduction>
+      <p>Use the parametric equations <md><mrow>x = t^2, \qquad y = t + 2, \qquad -2 \le t \le 2</mrow></md> to answer all parts.</p>
+    </introduction>
+    <task>
+      <statement>
+        <p>Sketch the curve. Indicate with an arrow the direction in which the curve is traced. Label the initial and terminal points on the graph.</p>
+      </statement>
+      <solution>
+        <tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+          <row header="yes" bottom="minor"><cell><m>t</m></cell><cell><m>-2</m></cell><cell><m>-1</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>2</m></cell></row>
+          <row><cell><m>x</m></cell><cell><m>4</m></cell><cell><m>1</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>4</m></cell></row>
+          <row bottom="minor"><cell><m>y</m></cell><cell><m>0</m></cell><cell><m>1</m></cell><cell><m>2</m></cell><cell><m>3</m></cell><cell><m>4</m></cell></row>
+        </tabular>
+        <p>The curve is part of a parabola opening to the right, with vertex <m>(0, 2)</m>. It starts at the <alert>initial point <m>(4, 0)</m></alert>, moves left and up to the vertex, then right and up to the <alert>terminal point <m>(4, 4)</m></alert>. Since <m>y = t + 2</m> increases with <m>t</m>, the arrows point upward.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Eliminate the parameter to find a Cartesian equation of the curve.</p></statement>
+      <solution>
+        <p>From <m>y = t + 2</m>, <m>t = y - 2</m>, so</p>
+        <md><mrow>x = (y - 2)^2, \qquad 0 \le y \le 4</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Set up the integral for the arc length of the curve. Do not integrate.</p></statement>
+      <solution>
+        <p>With <m>\frac{dx}{dt} = 2t</m> and <m>\frac{dy}{dt} = 1</m>:</p>
+        <md><mrow>L = \int_{-2}^{2} \sqrt{(2t)^2 + 1^2}\dt = \int_{-2}^{2} \sqrt{4t^2 + 1}\dt</mrow></md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #8 -->
+  <exercise xml:id="pol2-polar-point">
+    <introduction>
+      <p>Consider the polar point <m>\left(\sqrt{2}, -\frac{5\pi}{4}\right)</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Plot the polar point.</p></statement>
+      <solution>
+        <p>Rotate <m>\frac{5\pi}{4}</m> (that is, <m>225^\circ</m>) <em>clockwise</em> from the positive <m>x</m>-axis. This lands on the same ray as <m>\frac{3\pi}{4}</m>, in Quadrant II. Then go out <m>\sqrt{2} \approx 1.41</m> units along that ray.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Convert the polar point to Cartesian coordinates.</p></statement>
+      <solution>
+        <md>
+          <mrow>x &amp;= \sqrt{2}\cos\left(-\frac{5\pi}{4}\right) = \sqrt{2}\cdot\left(-\frac{\sqrt{2}}{2}\right) = -1</mrow>
+          <mrow>y &amp;= \sqrt{2}\sin\left(-\frac{5\pi}{4}\right) = \sqrt{2}\cdot\frac{\sqrt{2}}{2} = 1</mrow>
+        </md>
+        <p>The Cartesian point is <m>(-1, 1)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Find polar coordinates <m>(r, \theta)</m> of the same point with <m>r \gt 0</m> and <m>0 \le \theta \lt 2\pi</m>.</p></statement>
+      <solution><p>Add <m>2\pi</m> to the angle: <m>-\frac{5\pi}{4} + 2\pi = \frac{3\pi}{4}</m>. So <m>(r, \theta) = \left(\sqrt{2}, \frac{3\pi}{4}\right)</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Find polar coordinates <m>(r, \theta)</m> of the same point with <m>r \lt 0</m> and <m>0 \le \theta \lt 2\pi</m>.</p></statement>
+      <solution><p>Negate <m>r</m> and add <m>\pi</m> to the angle: <m>\frac{3\pi}{4} + \pi = \frac{7\pi}{4}</m>. So <m>(r, \theta) = \left(-\sqrt{2}, \frac{7\pi}{4}\right)</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #9 -->
+  <exercise xml:id="pol2-hyperbola-to-polar">
+    <task>
+      <statement><p>Sketch the Cartesian curve <m>xy = 1</m>.</p></statement>
+      <solution>
+        <p>This is <m>y = \frac{1}{x}</m>: a hyperbola with one branch in Quadrant I and one in Quadrant III. It approaches both axes as asymptotes and passes through <m>(1, 1)</m> and <m>(-1, -1)</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Convert the Cartesian equation <m>xy = 1</m> to polar form.</p></statement>
+      <solution>
+        <p>Substitute <m>x = r\cos\theta</m> and <m>y = r\sin\theta</m>:</p>
+        <md>
+          <mrow>r^2\cos\theta\sin\theta &amp;= 1</mrow>
+          <mrow>r^2 &amp;= \frac{1}{\sin\theta\cos\theta} = \frac{2}{\sin 2\theta} = 2\csc 2\theta</mrow>
+        </md>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #10 -->
+  <exercise xml:id="pol2-vertical-line">
+    <task>
+      <statement><p>Convert the polar equation <m>r = 3\sec\theta</m> to Cartesian form.</p></statement>
+      <solution>
+        <p>Since <m>\sec\theta = \frac{1}{\cos\theta}</m>, multiply both sides by <m>\cos\theta</m>:</p>
+        <md><mrow>r\cos\theta = 3 \quad\Longrightarrow\quad x = 3</mrow></md>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the polar curve <m>r = 3\sec\theta</m>.</p></statement>
+      <solution><p>The graph is the <alert>vertical line <m>x = 3</m></alert>.</p></solution>
+    </task>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #11 -->
+  <exercise xml:id="pol2-match-graphs">
+    <statement>
+      <p>
+        Match each polar equation with its graph, choosing from graphs A through F below.
+        <ol marker="i.">
+          <li><m>r = 3</m></li>
+          <li><m>r = 3\sin\theta</m></li>
+          <li><m>r = 2 + 3\sin\theta</m></li>
+          <li><m>r = 3 + 3\sin\theta</m></li>
+        </ol>
+      </p>
+      <sidebyside widths="30% 30% 30%" margins="0%" valign="bottom">
+        <stack>
+          <image source="images/polar-match-a"><shortdescription>A circle through the origin, centered on the positive y-axis, reaching up to y = 3.</shortdescription></image>
+          <p>A.</p>
+        </stack>
+        <stack>
+          <image source="images/polar-match-b"><shortdescription>A heart-shaped cardioid reaching up to y = 3, with its cusp at the origin.</shortdescription></image>
+          <p>B.</p>
+        </stack>
+        <stack>
+          <image source="images/polar-match-c"><shortdescription>A limacon reaching up to y = 3 with a small inner loop reaching up to y = 1.</shortdescription></image>
+          <p>C.</p>
+        </stack>
+      </sidebyside>
+      <sidebyside widths="30% 30% 30%" margins="0%" valign="bottom">
+        <stack>
+          <image source="images/polar-match-d"><shortdescription>A circle of radius 3 centered at the origin.</shortdescription></image>
+          <p>D.</p>
+        </stack>
+        <stack>
+          <image source="images/polar-match-e"><shortdescription>A limacon reaching up to y = 5 with a small inner loop reaching up to y = 1.</shortdescription></image>
+          <p>E.</p>
+        </stack>
+        <stack>
+          <image source="images/polar-match-f"><shortdescription>A heart-shaped cardioid reaching up to y = 6, with its cusp at the origin.</shortdescription></image>
+          <p>F.</p>
+        </stack>
+      </sidebyside>
+    </statement>
+    <solution>
+      <p><ul>
+        <li>i. <m>r = 3</m>: <alert>D</alert>. Every point is 3 units from the origin, a circle of radius 3.</li>
+        <li>ii. <m>r = 3\sin\theta</m>: <alert>A</alert>. A circle through the origin with diameter 3 along the positive <m>y</m>-axis (<m>x^2 + (y - \frac{3}{2})^2 = \frac{9}{4}</m>).</li>
+        <li>iii. <m>r = 2 + 3\sin\theta</m>: <alert>E</alert>. Since <m>2 \lt 3</m>, it is a limaçon with an inner loop. It reaches <m>r = 2 + 3 = 5</m> at <m>\theta = \frac{\pi}{2}</m>.</li>
+        <li>iv. <m>r = 3 + 3\sin\theta</m>: <alert>F</alert>. Equal constants give a cardioid, reaching <m>r = 6</m> at <m>\theta = \frac{\pi}{2}</m>.</li>
+      </ul></p>
+      <p>(Graph B is <m>r = \frac{3}{2} + \frac{3}{2}\sin\theta</m> and graph C is <m>r = 1 + 2\sin\theta</m>.)</p>
+    </solution>
+  </exercise>
+
+  <!-- Source: Exam 4 (set 2), #12 -->
+  <exercise xml:id="pol2-rose-three">
+    <introduction>
+      <p>Consider the rose curve <m>r = 2\cos 3\theta</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>How many petals does the rose have?</p></statement>
+      <solution><p>For <m>r = a\cos(n\theta)</m> with <m>n</m> odd, the rose has <m>n</m> petals. Here <m>n = 3</m>, so there are <alert>3 petals</alert>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Sketch the rose curve. Label the polar coordinates of the tip of the petal in Quadrant II.</p></statement>
+      <solution>
+        <p>The petals have length <m>2</m>, with tips where <m>\cos 3\theta = 1</m>: <m>\theta = 0, \frac{2\pi}{3}, \frac{4\pi}{3}</m>. So the petals point along the angles <m>0^\circ</m>, <m>120^\circ</m>, and <m>240^\circ</m>.</p>
+        <p>The petal in Quadrant II has its tip at <m>\left(2, \frac{2\pi}{3}\right)</m>, which is the Cartesian point <m>\left(-1, \sqrt{3}\right)</m>.</p>
+      </solution>
+    </task>
+  </exercise>
+
+</section>
