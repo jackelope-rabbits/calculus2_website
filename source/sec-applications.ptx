@@ -397,8 +397,8 @@
   <exercise xml:id="app-work-pump-tank">
     <statement>
       <p>
-        A cylindrical water tank 4 m high with a radius of 2 m is buried so that the top of the tank is 1 m below ground level.
-        How much work is done in pumping a full tank of water up to ground level?
+        A  tank of water shaped in a right cylinder is 4 m high with a radius of 2 m.
+        How much work is done in pumping a full tank of water up to 1 foot higher than the top of the tank?
         Use the fact that the density of water is <m>1000 \text{ kg/m}^3</m> and <m>g = 9.8 \text{ m/s}^2</m>.
       </p>
     </statement>
