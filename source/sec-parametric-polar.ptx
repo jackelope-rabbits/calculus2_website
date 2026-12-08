@@ -364,4 +364,174 @@
     </task>
   </exercise>
 
+<!-- Source: final exam review, 10.4 #1 (changed to r = 2cos 2theta: the original is a textbook example) -->
+  <exercise xml:id="pol3-rose-loop-area">
+    <statement>
+      <p>The polar curve <m>r = 2\cos 2\theta</m> is a rose with four petals. Find the area inside one petal.</p>
+    </statement>
+    <solution>
+      <p>
+        A loop starts and ends at the origin, where <m>r = 0</m>: <m>2\cos 2\theta = 0</m> gives <m>2\theta = \pm\frac{\pi}{2}</m>, so <m>\theta = \pm\frac{\pi}{4}</m>.
+        As <m>\theta</m> goes from <m>-\frac{\pi}{4}</m> to <m>\frac{\pi}{4}</m>, the curve traces the loop along the positive <m>x</m>-axis (shaded below), with its tip at <m>(2, 0)</m> when <m>\theta = 0</m>.
+      </p>
+      <image source="images/rev-rose-loop-area" width="50%">
+        <shortdescription>The four-petal rose r = 2 cos 2 theta, with petals along both axes. The petal along the positive x-axis, between the rays theta = minus pi/4 and theta = pi/4, is shaded. Its tip is at (2, 0).</shortdescription>
+      </image>
+      <p>Use <m>A = \displaystyle\int_\alpha^\beta \frac{1}{2}r^2\dtheta</m> and the identity <m>\cos^2 u = \frac{1 + \cos 2u}{2}</m>:</p>
+      <md>
+        <mrow>A &amp;= \int_{-\pi/4}^{\pi/4} \frac{1}{2}\big(2\cos 2\theta\big)^2\dtheta = \int_{-\pi/4}^{\pi/4} 2\cos^2(2\theta)\dtheta = \int_{-\pi/4}^{\pi/4} \big( 1 + \cos(4\theta) \big)\dtheta</mrow>
+        <mrow>&amp;= \left[ \theta + \frac{\sin(4\theta)}{4} \right]_{-\pi/4}^{\pi/4} = \frac{\pi}{4} + \frac{\pi}{4} = \frac{\pi}{2}</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: final exam review, 10.4 #2 -->
+  <exercise xml:id="pol3-limacon-area">
+    <statement>
+      <p>Find the area enclosed by <m>r = 2 + \sin\theta</m>.</p>
+    </statement>
+    <solution>
+      <p>
+        Since <m>-1 \le \sin\theta \le 1</m>, we have <m>1 \le r \le 3</m>, so <m>r</m> is never zero. The curve is a limaçon with no inner loop
+        (a "dimpled" limaçon), and it is traced exactly once as <m>\theta</m> goes from <m>0</m> to <m>2\pi</m>.
+      </p>
+      <image source="images/rev-limacon-area" width="50%">
+        <shortdescription>The limacon r = 2 + sin theta with its whole interior shaded. It passes through (2, 0), (0, 3), (-2, 0), and (0, -1).</shortdescription>
+      </image>
+      <p>Expand <m>r^2</m> and use <m>\sin^2\theta = \frac{1 - \cos 2\theta}{2}</m>:</p>
+      <md>
+        <mrow>A &amp;= \int_0^{2\pi} \frac{1}{2}(2 + \sin\theta)^2\dtheta = \frac{1}{2}\int_0^{2\pi} \left( 4 + 4\sin\theta + \sin^2\theta \right) d\theta</mrow>
+        <mrow>&amp;= \frac{1}{2}\int_0^{2\pi} \left( \frac{9}{2} + 4\sin\theta - \frac{1}{2}\cos 2\theta \right) d\theta</mrow>
+        <mrow>&amp;= \frac{1}{2}\left[ \frac{9}{2}\theta - 4\cos\theta - \frac{1}{4}\sin 2\theta \right]_0^{2\pi} = \frac{1}{2}\left( 9\pi - 4 + 4 \right) = \frac{9\pi}{2}</mrow>
+      </md>
+    </solution>
+  </exercise>
+
+  <!-- Source: final exam review, 10.5 #1 (changed from 4x^2 + 25y^2 = 100: the original matches a textbook exercise) -->
+  <exercise xml:id="con-ellipse">
+    <introduction>
+      <p>Consider the equation <m>4x^2 + 49y^2 = 196</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Identify the type of curve.</p></statement>
+      <solution>
+        <p>Divide both sides by <m>196</m>:</p>
+        <md><mrow>\frac{x^2}{49} + \frac{y^2}{4} = 1</mrow></md>
+        <p>
+          Both squared terms are positive with different denominators, so the curve is an <alert>ellipse</alert> centered at the origin,
+          with <m>a = 7</m> (along the <m>x</m>-axis) and <m>b = 2</m> (along the <m>y</m>-axis).
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the graph.</p></statement>
+      <solution>
+        <p>
+          The vertices are <m>(\pm 7, 0)</m> and the ends of the minor axis are <m>(0, \pm 2)</m>.
+          The foci are at <m>(\pm c, 0)</m> with <m>c^2 = a^2 - b^2 = 49 - 4 = 45</m>, so <m>\left(\pm 3\sqrt{5}, 0\right) \approx (\pm 6.71, 0)</m>.
+        </p>
+        <image source="images/rev-ellipse" width="65%">
+          <shortdescription>An ellipse centered at the origin, wider than tall, through (7, 0), (-7, 0), (0, 2), and (0, -2). The foci at (plus or minus 3 times square root of 5, 0) are marked in red.</shortdescription>
+        </image>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: final exam review, 10.5 #2 (changed from 9x^2 - 4y^2 = 36: the original matches a textbook exercise) -->
+  <exercise xml:id="con-hyperbola">
+    <introduction>
+      <p>Consider the equation <m>25x^2 - 4y^2 = 100</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Identify the type of curve.</p></statement>
+      <solution>
+        <p>Divide both sides by <m>100</m>:</p>
+        <md><mrow>\frac{x^2}{4} - \frac{y^2}{25} = 1</mrow></md>
+        <p>
+          The squared terms have opposite signs, so the curve is a <alert>hyperbola</alert> centered at the origin.
+          The <m>x^2</m> term is positive, so it opens left and right, with <m>a = 2</m> and <m>b = 5</m>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the graph.</p></statement>
+      <solution>
+        <p>
+          The vertices are <m>(\pm 2, 0)</m>. The asymptotes are <m>y = \pm\frac{b}{a}x = \pm\frac{5}{2}x</m>; they are the diagonals of the
+          box with corners <m>(\pm 2, \pm 5)</m>. The foci are at <m>(\pm c, 0)</m> with <m>c^2 = a^2 + b^2 = 4 + 25 = 29</m>,
+          so <m>\left(\pm\sqrt{29}, 0\right) \approx (\pm 5.39, 0)</m>.
+          Draw the box and asymptotes first, then sketch each branch from its vertex, bending toward the asymptotes.
+        </p>
+        <image source="images/rev-hyperbola" width="55%">
+          <shortdescription>A hyperbola centered at the origin with branches opening left and right from vertices (2, 0) and (-2, 0). Dashed asymptotes y = 5/2 x and y = -5/2 x pass through the corners of a dotted box from (-2, -5) to (2, 5). The foci at (plus or minus square root of 29, 0) are marked in red.</shortdescription>
+        </image>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: final exam review, 10.5 #3 -->
+  <exercise xml:id="con-circle">
+    <introduction>
+      <p>Consider the equation <m>x^2 + y^2 + 6y + 5 = 0</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Identify the type of curve.</p></statement>
+      <solution>
+        <p>Complete the square in <m>y</m>:</p>
+        <md>
+          <mrow>x^2 + \left( y^2 + 6y + 9 \right) &amp;= -5 + 9</mrow>
+          <mrow>x^2 + (y + 3)^2 &amp;= 4</mrow>
+        </md>
+        <p>The squared terms have equal coefficients, so the curve is a <alert>circle</alert> with center <m>(0, -3)</m> and radius <m>2</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the graph.</p></statement>
+      <solution>
+        <p>
+          Plot the center <m>(0, -3)</m>, then go <m>2</m> units up, down, left, and right:
+          <m>(0, -1)</m>, <m>(0, -5)</m>, <m>(-2, -3)</m>, and <m>(2, -3)</m>.
+        </p>
+        <image source="images/rev-circle" width="40%">
+          <shortdescription>A circle of radius 2 centered at (0, -3), passing through (0, -1), (0, -5), (2, -3), and (-2, -3). It lies entirely below the x-axis.</shortdescription>
+        </image>
+      </solution>
+    </task>
+  </exercise>
+
+  <!-- Source: final exam review, 10.5 #4 -->
+  <exercise xml:id="con-parabola">
+    <introduction>
+      <p>Consider the equation <m>x^2 - 8x - y + 10 = 0</m>.</p>
+    </introduction>
+    <task>
+      <statement><p>Identify the type of curve.</p></statement>
+      <solution>
+        <p>Only <m>x</m> is squared, so the curve is a <alert>parabola</alert>. Solve for <m>y</m> and complete the square:</p>
+        <md>
+          <mrow>y &amp;= x^2 - 8x + 10 = \left( x^2 - 8x + 16 \right) + 10 - 16</mrow>
+          <mrow>y &amp;= (x - 4)^2 - 6</mrow>
+        </md>
+        <p>It opens upward, with vertex <m>(4, -6)</m> and axis of symmetry <m>x = 4</m>.</p>
+      </solution>
+    </task>
+    <task>
+      <statement><p>Sketch the graph.</p></statement>
+      <solution>
+        <ul>
+          <li>Vertex: <m>(4, -6)</m>.</li>
+          <li><m>y</m>-intercept: <m>x = 0</m> gives <m>y = 10</m>, the point <m>(0, 10)</m>. By symmetry, <m>(8, 10)</m> is also on the curve.</li>
+          <li><m>x</m>-intercepts: <m>(x - 4)^2 = 6</m> gives <m>x = 4 \pm \sqrt{6} \approx 1.55</m> and <m>6.45</m>.</li>
+          <li>
+            Focus and directrix: in the form <m>(x - 4)^2 = 4p(y + 6)</m> we have <m>4p = 1</m>, so <m>p = \frac{1}{4}</m>.
+            The focus is <m>\left(4, -\frac{23}{4}\right)</m> and the directrix is <m>y = -\frac{25}{4}</m>.
+          </li>
+        </ul>
+        <image source="images/rev-parabola" width="45%">
+          <shortdescription>An upward parabola with vertex (4, -6), crossing the x-axis at 4 minus root 6 and 4 plus root 6, and the y-axis at (0, 10). The axis of symmetry x = 4 is dotted. The focus (4, -23/4) and the dashed directrix y = -25/4 are marked in red.</shortdescription>
+        </image>
+      </solution>
+    </task>
+  </exercise>
+
 </section>
