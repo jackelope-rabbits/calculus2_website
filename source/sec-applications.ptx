@@ -344,7 +344,7 @@
     </solution>
   </exercise>
 
-  <!-- Source: Exam 2 (set 2), #7 -->
+  <!-- Source: Exam 2 (set 2), #7 
   <exercise xml:id="app2-work-spring">
     <statement>
       <p>
@@ -358,7 +358,7 @@
       <md><mrow>W = \int_3^7 4x\dx = \Big[ 2x^2 \Big]_3^7 = 98 - 18 = 80 \text{ ft-lb}</mrow></md>
     </solution>
   </exercise>
-  <!-- Paste these two exercises into source/sec-applications.ptx, just before the closing </section>. -->
+   -->
 
   <!-- Source: course notes, centroid example -->
   <exercise xml:id="app-centroid-parabola-line">
